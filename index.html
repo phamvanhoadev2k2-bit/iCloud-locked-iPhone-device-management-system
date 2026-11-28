@@ -720,6 +720,7 @@ html,body{transition:background-color .2s}
 #ckYes{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.35)}
 #ckNo{background:rgba(255,255,255,.12);color:#e2e8f0}
 @media(max-width:420px){.ck-bt{flex-direction:column-reverse}}
+.ck-ok .ck-wrap{display:none!important}
 .ck-reopen{font-weight:700}
 html.ck-locked,html.ck-locked body{overflow:hidden}
 body:has(.cookie.show) .themebtn.floating{bottom:max(14px,env(safe-area-inset-bottom))}
@@ -736,6 +737,14 @@ body:has(.cookie.show) .themebtn.floating{bottom:max(14px,env(safe-area-inset-bo
 @media(max-width:560px){.acc-tabs button{font-size:10.5px!important;padding:8px 1px!important}.acc-tabs em{padding:1px 5px}}
 .walline{color:#15803d!important}.lockedtxt{color:#dc2626;font-weight:800}
 .walnote{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#ecfdf5;border:1px solid #bbf7d0;color:#166534;font-size:13px;font-weight:700}
+.srvbox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;border:1px solid #bbf7d0;background:#ecfdf5;margin-bottom:6px}
+.srvbox.off{border-color:#fecaca;background:#fef2f2}
+.srvst{display:flex;align-items:center;gap:8px;font-size:14px}
+.srvbox .wal-go{width:auto;margin:0}
+.ic-srv{width:34px;height:34px}.ic-srv-b{width:22px;height:22px;vertical-align:-6px}
+.ic-promo{width:20px;height:20px;vertical-align:-5px;margin-right:2px}
+.walnote.promo{display:flex;align-items:center;gap:6px}
+.wal-go .ic-promo{width:18px;height:18px;vertical-align:-4px}
 .walnote.bad{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
 .wal-card{border-radius:16px;padding:16px 18px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#4f46e5 60%,#7c3aed);display:grid;gap:3px;box-shadow:0 10px 24px rgba(79,70,229,.3)}
 .wal-card.free{background:linear-gradient(135deg,#15803d,#22c55e)}
@@ -816,25 +825,6 @@ body[data-lf~="add"] #addBtn,body[data-lf~="log"] #logBtn,body[data-lf~="log"] #
 .hr.out .hi{background:rgba(220,38,38,.12);color:var(--red)}
 .hr .hm{flex:1;min-width:0;display:flex;flex-direction:column}.hr small{color:var(--muted);font-size:11px}
 .hr .hx{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-
-/* ===== xác thực kéo ghép hình ===== */
-.capov{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
-.capbox{background:#fff;color:#222;border-radius:6px;width:100%;max-width:370px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4);position:relative;font-family:system-ui,sans-serif}
-.capbox small{color:#666;font-size:13px}.capbox h5{font-size:21px;font-weight:500;margin:4px 0 10px;color:#111}
-.capx{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;border:2px solid #555;background:none;color:#555;font-size:16px;line-height:1;padding:0;display:grid;place-items:center}
-.capstage{position:relative;width:100%;aspect-ratio:320/180;overflow:hidden;background:#cde;user-select:none;-webkit-user-select:none}
-.capstage canvas{position:absolute;left:0;top:0;width:100%;height:100%}
-.capstage canvas.pc{width:auto;height:auto;touch-action:none}
-.capok{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.65);color:#3f9a1c;font-size:17px;font-weight:600}
-.capok i{width:58px;height:58px;border-radius:50%;background:#3f8a1c;display:grid;place-items:center;color:#fff;font-size:32px;font-style:normal}
-.capstage.pass .capok{display:flex}
-.captrack{position:relative;height:28px;margin:12px 0 4px;background:#ccc;border-radius:99px;transition:background .2s}
-.capstage.pass+.captrack{background:#f1f1f1}
-.caph{position:absolute;left:0;top:-5px;width:56px;height:38px;border-radius:99px;background:#2253d3;display:grid;place-items:center;color:#fff;font-size:18px;letter-spacing:3px;touch-action:none;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.3);font-weight:800}
-.capstage.pass+.captrack .caph{background:#cfdcf7}
-.capfail{color:#d33;font-size:13px;min-height:18px;margin-top:6px}
-.caprf{background:none;border:0;padding:0;margin:6px 0 0 8px;color:#555;font-size:26px;line-height:1;cursor:pointer}
-.capshake{animation:capsk .35s}@keyframes capsk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
 /* ===== cookie kiểu thanh tối phía dưới ===== */
 .cookie{background:rgba(0,0,0,.35)!important}
@@ -930,10 +920,10 @@ html[data-theme=dark] .nt{background:rgba(24,33,54,.9)!important}html[data-theme
 .ob-n{display:block;margin-top:6px;font-size:11.5px;line-height:1.4;color:#64748b}
 
 /* ===== Hiệu ứng tải đăng nhập / đăng xuất ===== */
-.ldr{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 560px at 50% 32%,rgba(59,130,246,.30),transparent 62%),rgba(7,12,24,.84);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);opacity:0;transition:opacity .3s ease}
+.ldr{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 560px at 50% 32%,rgba(59,130,246,.30),transparent 62%),rgba(7,12,24,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .18s ease;will-change:opacity}
 .ldr.show{display:flex}
 .ldr.in{opacity:1}
-.ldr-card{width:100%;max-width:340px;text-align:center;color:#e8eefc;transform:translateY(14px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ldr-card{width:100%;max-width:340px;text-align:center;color:#e8eefc;transform:translateY(10px) scale(.98);transition:transform .25s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .ldr.in .ldr-card{transform:none}
 .ldr-mark{position:relative;width:104px;height:104px;margin:0 auto 22px}
 .ldr-ring,.ldr-ring2{position:absolute;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
@@ -947,10 +937,10 @@ html[data-theme=dark] .nt{background:rgba(24,33,54,.9)!important}html[data-theme
 .ldr.ok .ldr-ring{animation:none;background:#22c55e}
 .ldr.ko .ldr-ring{animation:none;background:#ef4444}
 .ldr.ok .ldr-ring2,.ldr.ko .ldr-ring2{display:none}
-.ldr.ok .ldr-logo{background:linear-gradient(135deg,#16a34a,#4ade80);box-shadow:0 10px 34px rgba(34,197,94,.5);animation:ldrPop .55s cubic-bezier(.2,1.4,.4,1)}
+.ldr.ok .ldr-logo{background:linear-gradient(135deg,#16a34a,#4ade80);box-shadow:0 10px 34px rgba(34,197,94,.5);animation:ldrPop .35s cubic-bezier(.2,1.4,.4,1)}
 .ldr.ko .ldr-logo{background:linear-gradient(135deg,#dc2626,#f87171);box-shadow:0 10px 34px rgba(239,68,68,.5);animation:ldrShake .45s}
 .ldr-logo .i-ok path{stroke-dasharray:30;stroke-dashoffset:30}
-.ldr.ok .ldr-logo .i-ok path{animation:ldrDraw .45s .12s ease forwards}
+.ldr.ok .ldr-logo .i-ok path{animation:ldrDraw .28s .05s ease forwards}
 .ldr-card h3{font-size:19px;font-weight:800;letter-spacing:.2px;margin:0 0 4px;color:#fff}
 .ldr-card p{font-size:13px;color:#9fb0cf;min-height:18px;margin:0 0 20px;word-break:break-word}
 .ldr.ko .ldr-card p{color:#fca5a5}
@@ -981,8 +971,8 @@ html[data-theme=dark] .nt{background:rgba(24,33,54,.9)!important}html[data-theme
 .authbox.shake{animation:ldrShake .45s}
 @keyframes authIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 /* giao diện chính xuất hiện sau khi đăng nhập */
-body.app-in .top{animation:appTop .55s cubic-bezier(.2,.8,.2,1) backwards}
-body.app-in .wrap{animation:appWrap .65s .06s cubic-bezier(.2,.8,.2,1) backwards}
+body.app-in .top{animation:appTop .4s cubic-bezier(.2,.8,.2,1) backwards}
+body.app-in .wrap{animation:appWrap .45s .04s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes appTop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes appWrap{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
@@ -1078,6 +1068,7 @@ html[data-theme=dark] .vq-timer{color:#9fb0c9}
 .od div b{order:2;margin-left:auto;text-align:right;min-width:0}
 .pay-done h4{padding:0!important;margin-left:0!important;margin-right:0!important;text-align:center;width:100%}
 .pay-done .st{display:table;margin-left:auto;margin-right:auto}
+.ic-sh{width:18px;height:18px;vertical-align:-4px}
 .ic-av{width:100%;height:100%;margin:0;padding:2px;vertical-align:0;object-fit:contain}
 #curAvatar{overflow:hidden}
 .ic-f,img.ic,.ic-toast,.ic-lang{image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
@@ -1387,6 +1378,10 @@ html[data-theme=dark] .a.gray{color:#c3cfe3}
 .menupop[hidden]{display:none}
 @keyframes mpIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 .mp-head{padding:10px 12px 10px;margin-bottom:4px;border-bottom:1px solid #e2e8f0}
+.mp-head{display:flex;align-items:center;gap:10px}
+.mp-av{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center}
+.mp-av .ic-mp{width:40px;height:40px;margin:0;object-fit:contain}
+.mp-tx{min-width:0}
 .mp-head b{display:block;font-size:14px;font-weight:700;color:#0f172a;word-break:break-all}
 .mp-head small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:#475569}
 .mp-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:9px;background:transparent!important;border:0!important;box-shadow:none!important;color:#1e293b!important;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
@@ -1402,8 +1397,26 @@ html[data-theme=dark] .mp-item{color:#dbe5f5!important}
 html[data-theme=dark] .mp-item:hover,html[data-theme=dark] .mp-item:focus-visible{background:#1f2e47!important}
 html[data-theme=dark] .mp-item.danger{color:#fca5a5!important}
 html[data-theme=dark] .mp-item.danger:hover,html[data-theme=dark] .mp-item.danger:focus-visible{background:rgba(220,38,38,.18)!important}
+.sup-row{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:8px 0;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;transition:background .15s,transform .15s}
+.sup-row:hover{background:rgba(59,130,246,.1);transform:translateY(-1px)}
+input.okf{background-image:url("https://img.icons8.com/lollipop/48/ok.png")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:16px 16px!important;padding-right:34px!important}
+input.okf.okf-r{background-position:right 62px center!important;padding-right:86px!important}
+.sup-ed{display:grid;grid-template-columns:150px 1fr auto;gap:6px;align-items:center;margin:6px 0}
+.sup-ed .sp_l{grid-column:1/-1}.sup-ed input,.sup-ed select{margin:0!important}
+.sp_x{width:34px;height:34px;border-radius:9px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-weight:700;cursor:pointer}
+@media(max-width:520px){.sup-ed{grid-template-columns:1fr auto}.sup-ed .sp_t{grid-column:1/-1}}
+.sup-row.off{opacity:.55;pointer-events:none}
+.sup-row span{flex:1;min-width:0}.sup-row b{display:block;font-size:14px}.sup-row small{display:block;font-size:12px;opacity:.75;word-break:break-all}
+.sup-row i{font-style:normal;font-size:12px;font-weight:700;color:#2563eb}
+.ic-sup{width:44px;height:44px;flex:0 0 auto;margin:0;object-fit:contain}
+.mp-item img.mpic{width:24px;height:24px;flex:0 0 auto}
 @media(max-width:560px){.menupop{min-width:210px}}
 @media(prefers-reduced-motion:reduce){.menupop{animation:none}}
+
+/* chữ VND màu xanh lá */
+.vnd{color:#16a34a!important;font-weight:800;font-size:.85em;letter-spacing:.2px}
+html[data-theme=dark] .vnd{color:#4ade80!important}
+.wal-quick button .vnd{margin-left:2px}
 </style>
 </head>
 <body>
@@ -1411,11 +1424,12 @@ html[data-theme=dark] .mp-item.danger:hover,html[data-theme=dark] .mp-item.dange
 <header class="top">
   <div class="brand" id="brandHome" role="button" tabindex="0" title="Tải lại trang"><i><svg viewBox="0 0 24 24" style="stroke:#fff;width:17px;height:17px"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></i><span>MDM Manager</span><u class="blink" aria-hidden="true"></u></div>
   <div class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <img class="sicon" src="https://img.icons8.com/3d-fluent/100/search-user.png" alt="" draggable="false" onerror="this.style.display='none'">
     <input id="q" placeholder="Tìm tên, serial, IMEI, số điện thoại...">
   </div>
-  <div class="user"><span id="rentClock" class="mini" style="display:none;background:#fef3c7;color:#92400e;padding:4px 9px;font-size:12px"></span><span id="clock"></span><button type="button" class="walletchip" id="walletChip" title="Ví của tôi"></button><div class="who"><b id="curEmail">phamvanhoaprogrammer@gmail.com</b><small id="curUser">—</small></div><div class="avatar" id="curAvatar">P</div><div class="usermenu" id="userMenu"><button type="button" class="menubtn" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menuPop" title="Menu tài khoản"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button><div class="menupop" id="menuPop" role="menu" hidden><div class="mp-head"><b id="mpName">—</b><small id="mpRole">—</small></div><button type="button" class="mp-item" id="switchBtn" role="menuitem"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>Chuyển tài khoản</span></button><button type="button" class="mp-item danger" id="logoutBtn" role="menuitem" title="Đăng xuất"><svg viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="m16 8 4 4-4 4M20 12H9"/></svg><span>Đăng xuất</span></button></div></div></div>
+  <div class="user"><span id="rentClock" class="mini" style="display:none;background:#fef3c7;color:#92400e;padding:4px 9px;font-size:12px"></span><span id="clock"></span><button type="button" class="walletchip" id="walletChip" title="Ví của tôi"></button><div class="who"><b id="curEmail">phamvanhoaprogrammer@gmail.com</b><small id="curUser">—</small></div><div class="avatar" id="curAvatar">P</div><div class="usermenu" id="userMenu"><button type="button" class="menubtn" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menuPop" title="Menu tài khoản"><img class="ic menuic" src="https://img.icons8.com/3d-fluent/100/list-2.png" alt="" draggable="false" data-fb="☰" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"></button><div class="menupop" id="menuPop" role="menu" hidden><div class="mp-head"><span class="mp-av" id="mpAv"></span><div class="mp-tx"><b id="mpName">—</b><small id="mpRole">—</small></div></div><button type="button" class="mp-item" id="addAccBtn" role="menuitem"><img class="ic mpic" src="https://img.icons8.com/3d-fluency/94/add-user-female--v1.png" alt="" draggable="false" data-fb="➕" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"><span>Đăng ký thêm tài khoản</span></button><button type="button" class="mp-item" id="switchBtn" role="menuitem"><img class="ic mpic" src="https://img.icons8.com/3d-fluency/94/change-user-male--v1.png" alt="" draggable="false" data-fb="🔄" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"><span>Chuyển tài khoản</span></button><button type="button" class="mp-item" id="supportBtn" role="menuitem"><img class="ic mpic" src="https://img.icons8.com/3d-fluent/100/online-support.png" alt="" draggable="false" data-fb="🎧" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"><span>Hỗ trợ</span></button><button type="button" class="mp-item danger" id="logoutBtn" role="menuitem" title="Đăng xuất"><svg viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="m16 8 4 4-4 4M20 12H9"/></svg><span>Đăng xuất</span></button></div></div></div>
 </header>
+<div class="tk tk-top" id="tkTop" role="marquee" aria-label="Thông tin hệ thống"><div class="tk-track"></div></div>
 
 <main class="wrap">
   <div class="hello"><div><h2 id="helloName">Xin chào</h2><p id="helloSub"></p></div><span class="badge" id="helloRole"></span></div>
@@ -1427,18 +1441,18 @@ html[data-theme=dark] .mp-item.danger:hover,html[data-theme=dark] .mp-item.dange
     <button class="chip" data-f="locked">Đang khóa</button>
     <button class="chip" data-f="expired">Hết hạn</button>
     <span class="sp"></span>
-    <button class="tbtn" id="histBtn">📜 Lịch sử nạp / rút</button><button class="tbtn" id="logBtn"><img class="ic" src="https://img.icons8.com/glassmorphism/96/opened-folder.png" alt="" decoding="async" draggable="false" data-fb="📋" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Nhật ký</button><button class="tbtn" id="financeBtn"><img class="ic" src="https://img.icons8.com/3d-fluency/96/money.png" alt="" draggable="false" data-fb="💳" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Quản lý vay</button>
-    <button class="tbtn" id="refreshAll">⟳ Làm mới tất cả</button>
-    <button class="tbtn" id="accBtn" style="display:none"><img class="ic" src="https://img.icons8.com/fluency/96/user-male-circle--v1.png" alt="" draggable="false" data-fb="👥" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Quản lý tài khoản</button><button class="tbtn" id="cfgBtn" style="display:none">⚙ Giá thuê &amp; mã QR</button>
-    <button class="tbtn" id="mtBtn" style="display:none"><img class="ic" src="https://img.icons8.com/glassmorphism/96/work.png" alt="" draggable="false" data-fb="🛠" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Bảo trì</button><button class="tbtn" id="rsBtn" style="display:none"><img class="ic" src="https://img.icons8.com/avantgarde/100/restart.png" alt="" draggable="false" data-fb="♻" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Restore hệ thống</button><button class="tbtn main" id="addBtn"><img class="ic" src="https://img.icons8.com/3d-fluency/96/plus.png" alt="" decoding="async" draggable="false" data-fb="＋" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Thêm thiết bị</button>
+    <button class="tbtn" id="histBtn"><img class="ic" src="https://img.icons8.com/3d-fluent/100/order-history.png" alt="" decoding="async" draggable="false" data-fb="📜" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Lịch sử nạp / rút</button><button class="tbtn" id="logBtn"><img class="ic" src="https://img.icons8.com/3d-fluent/100/planner.png" alt="" decoding="async" draggable="false" data-fb="📋" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Nhật ký</button><button class="tbtn" id="financeBtn"><img class="ic" src="https://img.icons8.com/3d-fluent/100/permanent-job.png" alt="" draggable="false" data-fb="💳" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Quản lý vay</button>
+    <button class="tbtn" id="refreshAll"><img class="ic" src="https://img.icons8.com/3d-fluent/100/time-machine.png" alt="" decoding="async" draggable="false" data-fb="⟳" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Làm mới tất cả</button>
+    <button class="tbtn" id="accBtn" style="display:none"><img class="ic" src="https://img.icons8.com/3d-fluent/100/user--v1.png" alt="" draggable="false" data-fb="👥" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Quản lý tài khoản</button><button class="tbtn" id="cfgBtn" style="display:none"><img class="ic" src="https://img.icons8.com/3d-fluent/100/security-configuration.png" alt="" decoding="async" draggable="false" data-fb="⚙" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Giá thuê &amp; mã QR</button>
+    <button class="tbtn" id="mtBtn" style="display:none"><img class="ic" src="https://img.icons8.com/3d-fluency/94/tools.png" alt="" draggable="false" data-fb="🛠" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Bảo trì</button><button class="tbtn" id="rsBtn" style="display:none"><img class="ic" src="https://img.icons8.com/avantgarde/100/restart.png" alt="" draggable="false" data-fb="♻" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Restore hệ thống</button><button class="tbtn main" id="addBtn"><img class="ic" src="https://img.icons8.com/3d-fluency/96/plus.png" alt="" decoding="async" draggable="false" data-fb="＋" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Thêm thiết bị</button>
   </div>
   <section class="grid" id="grid"></section>
   <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:22px"><button class="tbtn" id="reset" style="font-size:12px">↺ Đặt lại dữ liệu mẫu</button></p>
 </main>
-<footer class="adminfoot"><img class="ic ic-f" src="https://img.icons8.com/3d-fluent/100/developer.png" alt="" draggable="false" data-fb="👤" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Admin: <b>Phạm Văn Hoà Programmer</b> 🇻🇳<br><img class="ic ic-f" src="https://img.icons8.com/color/96/zalo.png" alt="" draggable="false" data-fb="💬" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Zalo: <a href="https://zalo.me/0869719516" target="_blank" rel="noopener">0869 719 516</a> · <img class="ic ic-f" src="https://img.icons8.com/fluency/96/new-post.png" alt="" draggable="false" data-fb="✉" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Email: <a href="mailto:phamvanhoaprogrammer@gmail.com">phamvanhoaprogrammer@gmail.com</a><br><a href="#" class="ck-reopen">🍪 Quản lý cookie</a></footer>
+<footer class="adminfoot"><img class="ic ic-f" src="https://img.icons8.com/3d-fluent/100/developer.png" alt="" draggable="false" data-fb="👤" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Admin: <b>Phạm Văn Hoà Programmer</b> 🇻🇳<br><img class="ic ic-f" src="https://img.icons8.com/color/96/zalo.png" alt="" draggable="false" data-fb="💬" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Zalo: <a href="https://zalo.me/0869719516" target="_blank" rel="noopener">0869 719 516</a> · <img class="ic ic-f" src="https://img.icons8.com/fluency/96/new-post.png" alt="" draggable="false" data-fb="✉" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Email: <a href="mailto:phamvanhoaprogrammer@gmail.com">phamvanhoaprogrammer@gmail.com</a><span class="ck-wrap"><br><a href="#" class="ck-reopen">🍪 Quản lý cookie</a></span></footer>
 
 <aside class="drawer" id="drawer">
-  <header><span><img class="ic" src="https://img.icons8.com/glassmorphism/96/opened-folder.png" alt="" decoding="async" draggable="false" data-fb="📋" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Nhật ký hoạt động</span><button id="drawerX" class="xclose static" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <header><span><img class="ic" src="https://img.icons8.com/3d-fluent/100/planner.png" alt="" decoding="async" draggable="false" data-fb="📋" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Nhật ký hoạt động</span><button id="drawerX" class="xclose static" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="loglist" id="gLog"></div>
 </aside>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1484,7 +1498,7 @@ html[data-theme=dark] .mp-item.danger:hover,html[data-theme=dark] .mp-item.dange
 </form>
 <div class="lookup" id="lookupBox"><h5>🔎 Tra cứu đơn hàng</h5><div class="lk-row"><input id="lk_code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Nhập mã đơn (MDM…)"><button type="button" id="lk_btn">Tra cứu</button></div><div id="lk_res"></div></div>
 <p class="authnote">Mật khẩu admin được mã hóa (PBKDF2). Tài khoản thuê do Admin cấp sau khi duyệt.</p>
-<footer class="adminfoot"><img class="ic ic-f" src="https://img.icons8.com/3d-fluent/100/developer.png" alt="" draggable="false" data-fb="👤" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Admin: <b>Phạm Văn Hoà Programmer</b> 🇻🇳<br><img class="ic ic-f" src="https://img.icons8.com/color/96/zalo.png" alt="" draggable="false" data-fb="💬" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Zalo: <a href="https://zalo.me/0869719516" target="_blank" rel="noopener">0869 719 516</a> · <img class="ic ic-f" src="https://img.icons8.com/fluency/96/new-post.png" alt="" draggable="false" data-fb="✉" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Email: <a href="mailto:phamvanhoaprogrammer@gmail.com">phamvanhoaprogrammer@gmail.com</a><br><a href="#" class="ck-reopen">🍪 Quản lý cookie</a></footer>
+<footer class="adminfoot"><img class="ic ic-f" src="https://img.icons8.com/3d-fluent/100/developer.png" alt="" draggable="false" data-fb="👤" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Admin: <b>Phạm Văn Hoà Programmer</b> 🇻🇳<br><img class="ic ic-f" src="https://img.icons8.com/color/96/zalo.png" alt="" draggable="false" data-fb="💬" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Zalo: <a href="https://zalo.me/0869719516" target="_blank" rel="noopener">0869 719 516</a> · <img class="ic ic-f" src="https://img.icons8.com/fluency/96/new-post.png" alt="" draggable="false" data-fb="✉" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Email: <a href="mailto:phamvanhoaprogrammer@gmail.com">phamvanhoaprogrammer@gmail.com</a><span class="ck-wrap"><br><a href="#" class="ck-reopen">🍪 Quản lý cookie</a></span></footer>
 </div></div>
 <div class="cookie" id="cookieBar" role="alertdialog" aria-modal="true" aria-labelledby="ckTitle">
 <div class="ck2">
@@ -1537,11 +1551,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* --- icon chức năng thiết bị --- */
 const ICO = {
+  unlock: 'https://img.icons8.com/3d-fluency/94/unlock--v1.png',
+  acc: 'https://img.icons8.com/3d-fluent/100/user--v1.png',
+  delsys: 'https://img.icons8.com/color/48/delete-forever.png',
   icloud: 'https://img.icons8.com/external-those-icons-flat-those-icons/96/external-iCloud-logos-and-brands-those-icons-flat.png',
   appstore: 'https://img.icons8.com/color/96/apple-app-store--v3.png',
   pass: 'https://img.icons8.com/pulsar-gradient/96/pass.png',
   loc: 'https://img.icons8.com/fluency/96/location--v1.png',
-  lock: 'https://img.icons8.com/color/96/lock-2.png',
+  lock: 'https://img.icons8.com/arcade/64/lock-2.png',
   user: 'https://img.icons8.com/fluency/96/user-male-circle--v1.png',
   money: 'https://img.icons8.com/3d-fluency/96/money.png',
   trash: 'https://img.icons8.com/liquid-glass/96/filled-trash.png',
@@ -1552,13 +1569,30 @@ const ICO = {
   mail: 'https://img.icons8.com/fluency/96/new-post.png',
   cloud3d: 'https://img.icons8.com/3d-fluent/100/cloud--v2.png',
   ok: 'https://img.icons8.com/3d-fluent/100/ok--v1.png',
-  hello: 'https://img.icons8.com/3d-fluent/100/user--v1.png',
+  hello: 'https://img.icons8.com/3d-fluent/100/verified-account--v1.png',
+  support: 'https://img.icons8.com/3d-fluent/100/online-support.png',
+  oktick: 'https://img.icons8.com/lollipop/48/ok.png',
+  s_telegram: 'https://img.icons8.com/color/96/telegram-app.png',
+  s_tiktok: 'https://img.icons8.com/color/96/tiktok--v1.png',
+  s_youtube: 'https://img.icons8.com/color/96/youtube-play.png',
+  s_instagram: 'https://img.icons8.com/color/96/instagram-new.png',
+  s_email: 'https://img.icons8.com/fluency/96/new-post.png',
+  s_phone: 'https://img.icons8.com/color/96/apple-phone.png',
+  s_web: 'https://img.icons8.com/color/96/internet--v1.png',
+  fb: 'https://img.icons8.com/3d-fluent/100/facebook.png',
+  zalo: 'https://img.icons8.com/color/96/zalo.png',
+  uadmin: 'https://img.icons8.com/3d-fluent/100/user-shield.png',
+  uuser: 'https://img.icons8.com/3d-fluent/100/user--v2.png',
+  ushield: 'https://img.icons8.com/3d-fluent/100/shield.png',
   error: 'https://img.icons8.com/3d-fluent/100/error.png',
   success: 'https://img.icons8.com/emoji/96/check-mark-button-emoji.png',
-  wallet: 'https://img.icons8.com/3d-fluency/96/wallet.png',
+  wallet: 'https://img.icons8.com/3d-stickle/100/wallet--v1.png',
   vip: 'https://img.icons8.com/3d-fluency/96/vip.png',
   basic: 'https://img.icons8.com/cute-clipart/96/user.png',
-  maint: 'https://img.icons8.com/glassmorphism/96/work.png',
+  promo: 'https://img.icons8.com/3d-fluent/100/discount--v1.png',
+  swon: 'https://img.icons8.com/3d-fluency/94/switch-on.png',
+  swoff: 'https://img.icons8.com/3d-fluency/94/switch-off.png',
+  maint: 'https://img.icons8.com/3d-fluency/94/tools.png',
   restore: 'https://img.icons8.com/avantgarde/100/restart.png',
   bank: 'https://img.icons8.com/emoji/96/bank-emoji.png',
   phone: 'https://img.icons8.com/color/96/apple-phone.png',
@@ -1567,7 +1601,7 @@ const ICO = {
   inactive: 'https://img.icons8.com/3d-sugary/100/disconnected.png'
 };
 const ICO_ALT = { icloud: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEYUlEQVR4nO2T+0+VdRzHqX+g1g+trR9yqzbn3NryB1ZLs1qm6US5GggEegDP4SKIiuEFEUUgIlIEhXPn4OGOQOANRyJeknSalivDNC8gejjnec7zPN9zjpxXw6TNrdlWP7Q233/A67XXZ99vSMjT/W+WfdD9gr5L3prWoVzStclSUrOsJu73Xo63KzsT23n+X8Fzjkjv5Bzy3srq8ZLeqbCqXSGlWWGFUyXJoZJoVUdjLf45/wi+sd/zel6f17P2kEJOj8LqLpX0dhV9i0qKU0VXr5BkVUk0Cc/yPb6ZfwssPqvNLT4rfbvtjEctHJTHNg7INzf2aWw4rLGuV2NNl2B1h0ZGi4a+USPVoaGzCpLMgsRaMfBE+M7v1bd3fif5dpyVKTojU3jSS/4Jic++8ZJ/RJDXK1jbLcjpEGS1CNKdAr1DkGL1sdLs49N9PpKfVFF2QRosPS8zJSg4JbNpUCL/uMxkRf5BwfqvBbkHBDktgsxGH+kOH6tsflLMfpJr/cRXPcj4S3jdcGBe+QW3r+y8TPFUwSkvWyYL+mXWH1FY162xplMju02Q1STIdAoyHX4M1gB6c4DUugBJewLmLVt49jG48SdtR+0PWrDiosRkQfGQTNFpmc0DEhv6JXKPSmT3esk6oJDRpqJvUknbr5Lm0MhwCLLsPrImJXUBdFUTxH8+cTWuhDcfwu3DYrH5qqDuimD3RYWyRyfafFImr99Dbt84mYfcGA5IpLZKrGiWSXZ6SXJ4SW1Q0TtUDDaBwezDUBtgxVcTJJQH+aRkYjx8G6+E2IaV45ZHgppLgvJzCoWnZfIGPGQfc5N+2EVal0xyq0RCs0ScUyLWIRNrl0huUNDZFHRWlVSTD12Nn+TK4B+C4iBRhZhC7NdU96TAeEWw95LgiyFBwQkva/skDL0eVnZ6SGhzE9MyToTTRViDi7D6cSLq3cTWS8TbZBLNCol1GvFVPhIqJ1heFiRmR5CIQq5NCpSpgqoLGiVnNDb1e8k+LKHr9hDbNs7SJhcfO+8zzzHGB/Yx3reOscDmYonNTaTFQ7RRJqZGZdkuQdyXAeIeCcK3oobYh7XBqYLK8xpFpxQ2HJMxHPSQ0OkmovU+8xvvMds+ylu2EUKtI4SaR5ltvct8i4uFJjeLayWWVnuJ3K0RU+FnWdkE0duDhBcwFGIbVqMsPwtqr2hUnFMpPKmQe0wmtcfDsg4Xi5rGmOMYYZb9DjOst5huvskM4y3eMI4wx3SPD4wuFuz1sLhaJny3RmSFj+jSB0QXBVlSgO7hS7Jc1cprf5y8v0bBCYU1R2VW9riJanfxUeNdQu23mWH9jWmW67xs+pVpphtMN95mVt0o7xrv8+FeNwurJcJ2qURU+IgsCRC9faIhBJ758y/suahGlQ5ppzcNyNrqoxJJ3eOEtd7jvf2jzLLf5jXLDV40XeM50y+8ZLrOq3U3mbnvDqE1d5lb7WJ+lcSiSq8/rEK7vLT0geEx+NP9p/sd80+co5McrSoAAAAASUVORK5CYII=' };
-const ICO_FB = { icloud: '☁', appstore: '📱', pass: '🔑', loc: '📍', lock: '🔒', user: '👥', money: '💳', trash: '🗑', note: '📄', delmdm: '⊘', dev: '👤', zalo: '💬', mail: '✉', cloud3d: '☁', ok: '✅', hello: '👋', error: '⛔', success: '✅', wallet: '💰', vip: '👑', basic: '📦', maint: '🛠', restore: '♻', bank: '🏦', phone: '📞', plus: '＋', active: '🟢', inactive: '🔴' };
+const ICO_FB = { oktick: '✔', s_telegram: '✈', s_tiktok: '🎵', s_youtube: '▶', s_instagram: '📷', s_email: '✉', s_phone: '📞', s_web: '🌐', support: '🎧', fb: '📘', zalo: '💬', uadmin: '🛡', uuser: '👤', ushield: '🛡', swon: '🟢', swoff: '🔴', promo: '🏷', unlock: '🔓', acc: '👥', delsys: '🗑', icloud: '☁', appstore: '📱', pass: '🔑', loc: '📍', lock: '🔒', user: '👥', money: '💳', trash: '🗑', note: '📄', delmdm: '⊘', dev: '👤', zalo: '💬', mail: '✉', cloud3d: '☁', ok: '✅', hello: '👋', error: '⛔', success: '✅', wallet: '💰', vip: '👑', basic: '📦', maint: '🛠', restore: '♻', bank: '🏦', phone: '📞', plus: '＋', active: '🟢', inactive: '🔴' };
 const ic = (k, c = '') => `<img class="ic ${c}" src="${ICO[k]}" alt="" decoding="async" draggable="false" ${ICO_ALT[k] ? `data-alt="${ICO_ALT[k]}"` : ''} data-fb="${ICO_FB[k]}" onerror="if(this.dataset.alt&&!this.dataset.t){this.dataset.t=1;this.src=this.dataset.alt}else this.replaceWith(document.createTextNode(this.dataset.fb))">`;
 
 /* ================= LOADER ĐĂNG NHẬP / ĐĂNG XUẤT ================= */
@@ -1588,7 +1622,7 @@ const Loader = (() => {
       step(i) { lis.forEach((li, k) => li.className = k < i ? 'done' : k === i ? 'act' : ''); bar.style.width = Math.round((i + .55) / n * 100) + '%'; },
       ok(t, sub) { lis.forEach(li => li.className = 'done'); bar.style.width = '100%'; e.classList.add('ok'); e.setAttribute('aria-busy', 'false'); $('#ldrTitle').textContent = t || ''; $('#ldrSub').textContent = sub || ''; },
       ko(t, sub) { e.classList.add('ko'); e.setAttribute('aria-busy', 'false'); bar.style.width = '100%'; $('#ldrTitle').textContent = t || ''; $('#ldrSub').textContent = sub || ''; },
-      hide() { clearTimeout(guard); e.classList.remove('in'); clearTimeout(tm); tm = setTimeout(() => { e.className = 'ldr'; }, 330); }
+      hide() { clearTimeout(guard); e.classList.remove('in'); clearTimeout(tm); tm = setTimeout(() => { e.className = 'ldr'; }, 200); }
     };
     return api;
   }
@@ -1684,11 +1718,11 @@ const TI = {
   info: ['Thông báo', '<circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7.8h.01"/>']
 };
 function toast(m, type) {
-  type = type || (/không hợp lệ|sai |lỗi|chưa |đã tồn tại|từ chối|bị khóa|hết hạn|tối đa|cần |≥|tối thiểu|không thể/i.test(m) ? 'error' : /huỷ|hủy|xóa|xoá|gỡ/i.test(m) ? 'warn' : /xin chào|đã |thành công|hoàn tất/i.test(m) ? 'success' : 'info');
+  type = type || (/không hợp lệ|sai |lỗi|chưa |đã tồn tại|từ chối|bị khóa|hết hạn|tối đa|cần |≥|tối thiểu|không thể/i.test(m) ? 'error' : /xin chào|đã |thành công|hoàn tất/i.test(m) ? 'success' : /huỷ|hủy|xóa|xoá|gỡ/i.test(m) ? 'warn' : 'info');
   let box = document.getElementById('toasts');
   if (!box) { box = document.createElement('div'); box.id = 'toasts'; document.body.appendChild(box); }
   const el = document.createElement('div'); el.className = 'nt ' + type;
-  el.innerHTML = `<div class="ni">${type === 'error' ? ic('error', 'ic-toast') : type === 'success' ? ic('success', 'ic-toast') : `<svg viewBox="0 0 24 24">${TI[type][1]}</svg>`}</div><div><b>${TI[type][0]}</b><span class="m">${esc(m)}</span></div><button class="x" aria-label="Đóng">✕</button><i class="pg"></i>`;
+  el.innerHTML = `<div class="ni">${type === 'error' ? ic('error', 'ic-toast') : type === 'success' ? ic('ok', 'ic-toast') : `<svg viewBox="0 0 24 24">${TI[type][1]}</svg>`}</div><div><b>${TI[type][0]}</b><span class="m">${esc(m)}</span></div><button class="x" aria-label="Đóng">✕</button><i class="pg"></i>`;
   const kill = () => { el.classList.add('out'); setTimeout(() => el.remove(), 230); };
   el.querySelector('.x').onclick = kill; box.appendChild(el);
   while (box.children.length > 3) box.firstChild.remove();
@@ -1755,7 +1789,7 @@ function card(d) {
     </div>
     <div class="acts">
       <button class="a lock" data-a="lock" ${(d.locked || pending(d, 'lock')) ? 'disabled' : ''}>${ic('lock')} Khóa</button>
-      <button class="a open" data-a="unlock" ${(!d.locked || pending(d, 'unlock')) ? 'disabled' : ''}>🔓 Mở</button>
+      <button class="a open" data-a="unlock" ${(!d.locked || pending(d, 'unlock')) ? 'disabled' : ''}>${ic('unlock')} Mở</button>
       <button class="a pur" data-a="app-lock">${ic('appstore')} ${d.lockedApps && d.lockedApps.length ? `App đã khóa (${d.lockedApps.length})` : 'Khóa app'}</button>
       <button class="a warn" data-a="alert">🔔 Cảnh báo</button>
       <button class="a gray" data-a="locate">${ic('loc')} Định vị</button>
@@ -1764,9 +1798,9 @@ function card(d) {
       <button class="a gray" data-a="clearpass">${ic('pass')} Clear Pass</button>
       <button class="a pur" data-a="renew">🕒 Gia hạn</button>
       <button class="a gray" data-a="detail">${ic('note')} Chi tiết</button>
-      <button class="a gray wide" data-a="wipe">🗑 Xóa trắng thiết bị</button>
+      <button class="a gray wide" data-a="wipe">${ic('delsys')} Xóa trắng thiết bị</button>
       <button class="a gray" data-a="mdm">${ic('delmdm')} Gỡ MDM</button>
-      <button class="a red full" data-a="remove">${ic('trash')} Xóa thiết bị khỏi hệ thống</button>
+      <button class="a red full" data-a="remove">${ic('delsys')} Xóa thiết bị khỏi hệ thống</button>
     </div>
   </article>`;
 }
@@ -2082,22 +2116,24 @@ function readForm(self) {
   };
   f.rentSchedule = Array.from({ length: f.loanMonths }, (_, i) => +rentDraft[i] || 0);
   let err = '';
-  if (!f.name) err = 'Vui lòng nhập tên thiết bị';
-  else if (!f.model) err = 'Vui lòng nhập tên kiểu máy';
+  if (!f.name) err = 'Vui lòng nhập Tên thiết bị';
+  else if (!f.model) err = 'Vui lòng nhập Tên kiểu máy';
+  else if (!f.serial) err = 'Vui lòng nhập Số sê-ri';
   else if (!/^[A-Z0-9]{10,12}$/.test(f.serial)) err = 'Số sê-ri phải gồm 10–12 chữ/số';
   else if (devices.some(x => x !== self && x.serial === f.serial)) err = 'Số sê-ri đã tồn tại';
   else if (f.imei && !/^\d{15}$/.test(f.imei)) err = 'IMEI phải gồm đúng 15 chữ số';
   else if (f.iccid && !/^\d{18,20}$/.test(f.iccid)) err = 'ICCID phải gồm 18–20 chữ số';
   else if (f.meid && !/^[0-9A-F]{14}$/.test(f.meid)) err = 'MEID phải gồm 14 ký tự hex (0–9, A–F)';
   else if (f.loanAmount) {
-    if (!f.loanDate) err = 'Vui lòng chọn ngày vay';
-    else if (isNaN(f.loanRate) || f.loanRate < 0) err = 'Vui lòng nhập lãi suất hợp lệ';
-  } else if (f.rentSchedule.some(n => n > 0)) err = 'Vui lòng nhập số tiền vay trước khi đặt tiền thuê từng tháng';
+    if (!f.loanDate) err = 'Vui lòng chọn Ngày bắt đầu vay';
+    else if (isNaN(f.loanRate) || f.loanRate < 0) err = 'Vui lòng nhập Lãi suất hợp lệ';
+  } else if (f.rentSchedule.some(n => n > 0)) err = 'Vui lòng nhập Số tiền vay trước khi đặt tiền thuê từng tháng';
   if (!f.loanAmount) { f.loanDate = 0; f.loanRate = 0; f.rentSchedule = []; }
   return { f, err };
 }
 
 function showAdd() {
+  if (mtFeat('add')) return;
   if (!walletGuard()) return;
   modal(`<h4>${ic('plus')} Thêm thiết bị</h4>${walletNote()}${devForm()}${btns('Hủy', 'Đăng ký')}`, true);
   wireForm();
@@ -2335,8 +2371,10 @@ function bankSearch(raw) {
   res.sort((p, q) => q.sum - p.sum || p.x.i - q.x.i);
   return res.map(r => r.x.b);
 }
-const defCfg = () => ({ prices: Array.from({ length: 12 }, (_, i) => (i + 1) * 100000), bank: 'TCB', acc: '99999999983868', holder: 'PHAM VAN HOA', qrImg: '', qrTime: 15, devFee: 20000, topupBonus: 5, wdFee: 2, wdMin: 50000 });
+const defCfg = () => ({ prices: Array.from({ length: 12 }, (_, i) => (i + 1) * 100000), bank: 'TCB', acc: '99999999983868', holder: 'PHAM VAN HOA', qrImg: '', qrTime: 15, devFee: 20000, topupBonus: 5, supFb: '', supZalo: 'https://zalo.me/0869719516', supports: null, wdFee: 2, wdMin: 50000, tickSpeed: 80, quick: [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000] });
 let RC = (() => { try { return Object.assign(defCfg(), JSON.parse(localStorage.getItem(CFG_KEY))); } catch (e) { return defCfg(); } })();
+const quickAmts = () => { const q = (Array.isArray(RC.quick) ? RC.quick : []).map(v => Math.round(+v) || 0).filter(v => v > 0); return q.length ? q : defCfg().quick; };
+const vnd = v => `${(+v).toLocaleString('vi-VN')} <span class="vnd">VND</span>`;
 const saveRC = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(RC)); } catch (e) {} };
 let CUR = '', ROLE = 'admin', payTimer;
 const isAdminU = u => !!u.root;
@@ -2345,28 +2383,45 @@ function doLogout(msg) {
   if (outing) return; outing = true;
   clearSession(); try { sessionStorage.setItem('mdm-flash', msg || 'Đã đăng xuất'); } catch (x) {}
   const reload = () => location.reload();
-  setTimeout(reload, 5000); /* an toàn: luôn thoát dù animation lỗi */
+  setTimeout(reload, 2500); /* an toàn: luôn thoát dù animation lỗi */
   (async () => {
     try {
       const L = Loader.start({ kind: 'out', title: 'Đang đăng xuất', sub: (typeof CUR === 'string' && CUR) || '', steps: ['Lưu dữ liệu làm việc', 'Đóng phiên đăng nhập', 'Xoá thông tin tạm'] });
-      L.step(0); try { save(); } catch (x) {} await sleep(380);
-      L.step(1); await sleep(380);
-      L.step(2); await sleep(380);
-      L.ok('Đã đăng xuất', 'Hẹn gặp lại bạn!'); await sleep(750);
+      L.step(0); try { save(); } catch (x) {} await sleep(140);
+      L.step(1); await sleep(140);
+      L.step(2); await sleep(140);
+      L.ok('Đã đăng xuất', 'Hẹn gặp lại bạn!'); await sleep(380);
     } catch (x) {}
     reload();
   })();
 }
-const canLogin = u => isAdminU(u) || (u.status === 'approved' && u.expiresAt > Date.now() && !u.banned && !u.locked && !MT().on);
+const canLogin = u => isAdminU(u) || (u.status === 'approved' && u.expiresAt > Date.now() && !u.banned && !u.locked && !MT().on && !srvOff());
 const adminName = () => (getUsers().find(u => u.root) || getUsers().find(isAdminU) || {}).name || '';
-const ROOT_USER = 'admin', ROOT_PW = 'adm2002@@';
+const ROOT_USER = 'admin', ROOT_PW = 'adm2002@@', ROOT_EMAIL = 'phamvanhoaprogrammer@gmail.com', ROOT_PHONE = '0869719516';
+/* Chống trùng: tên đăng nhập / email / số điện thoại đã có trên hệ thống (kể cả Admin chính chủ) thì không cho đăng ký */
+/* Chuẩn hoá để không lách được: Gmail bỏ dấu chấm & phần +tag, googlemail=gmail; SĐT +84/84 → 0 */
+const emailKey = v => { v = String(v || '').trim().toLowerCase(); const i = v.lastIndexOf('@'); if (i < 1) return v; let l = v.slice(0, i), d = v.slice(i + 1); if (d === 'googlemail.com') d = 'gmail.com'; if (d === 'gmail.com') l = l.split('+')[0].replace(/\./g, ''); return l + '@' + d; };
+const phoneKey = v => { v = String(v || '').replace(/[^\d+]/g, ''); if (/^\+?84\d{9}$/.test(v)) return '0' + v.replace(/^\+?84/, ''); return v.replace(/\D/g, ''); };
+const uEmail = u => String(u.email || (u.root ? ROOT_EMAIL : '')).trim().toLowerCase();
+const uPhone = u => phoneKey(u.phone || (u.root ? ROOT_PHONE : ''));
+/* Admin gốc có thể có nhiều email / số điện thoại chính chủ: [chính, ...phụ] */
+const allEmails = u => [uEmail(u), ...(u.emails || [])].map(emailKey).filter(Boolean);
+const allPhones = u => [uPhone(u), ...(u.phones || [])].map(phoneKey).filter(Boolean);
+const emailTaken = (v, except) => { v = emailKey(v); return !!v && getUsers().some(u => u !== except && allEmails(u).includes(v)); };
+const phoneTaken = (v, except) => { v = phoneKey(v); return !!v && getUsers().some(u => u !== except && allPhones(u).includes(v)); };
+const regConflict = o => {
+  if (getUsers().some(u => u.name.toLowerCase() === String(o.name || '').toLowerCase())) return 'Tên đăng nhập đã tồn tại';
+  if (emailTaken(o.email)) return 'Email đã được đăng ký hoặc thuộc về Admin';
+  if (phoneTaken(o.phone)) return 'Số điện thoại đã được đăng ký hoặc thuộc về Admin';
+  return '';
+};
 async function ensureRoot() {
   const us = getUsers(); let u = us.find(x => x.root);
-  if (u && u.hash) return;
+  if (u && u.hash) { if (!u.email || !u.phone) { u.email = u.email || ROOT_EMAIL; u.phone = u.phone || ROOT_PHONE; setUsers(us); } return; }
   const salt = newSalt(), hash = await hashPw(ROOT_PW, salt), same = us.find(x => x.name.toLowerCase() === ROOT_USER);
   if (u) Object.assign(u, { salt, hash });
-  else if (same) Object.assign(same, { role: 'admin', root: true, salt, hash, status: 'approved' });
-  else us.unshift({ name: ROOT_USER, role: 'admin', root: true, salt, hash, created: Date.now() });
+  else if (same) Object.assign(same, { role: 'admin', root: true, salt, hash, status: 'approved', email: same.email || ROOT_EMAIL, phone: same.phone || ROOT_PHONE });
+  else us.unshift({ name: ROOT_USER, role: 'admin', root: true, salt, hash, created: Date.now(), email: ROOT_EMAIL, phone: ROOT_PHONE });
   setUsers(us);
 }
 const ownerOf = d => d.owner || adminName();
@@ -2476,13 +2531,15 @@ function payStart(o) {
     img.onerror = () => { if (fb && !tried) { tried = true; img.src = fb; return; } const d = document.createElement('div'); d.className = 'qr-fail'; d.textContent = 'Không tải được mã QR. Vui lòng chuyển khoản theo thông tin bên dưới.'; img.replaceWith(d); }; }
   $('#payNo').onclick = () => { end(); toast('Giao dịch đã huỷ', 'warn'); };
   $('#payOk').onclick = () => {
-    clearInterval(payTimer); $('#rg_pw').value = $('#rg_pw2').value = ''; regUpdate();
+    if (srvOff()) { end(); toast(srvMsg(), 'error'); return; }
+    { const cf = regConflict(o); if (cf) { end(); toast(cf + ' – đăng ký bị từ chối', 'error'); return; } }
+    clearInterval(payTimer); $('#rg_pw').value = $('#rg_pw2').value = ''; regUpdate(); tickAll();
     const us = getUsers(); us.push({ name: o.name, role: 'renter', status: 'processing', phone: o.phone || '', email: o.email || '', months: o.months, price: o.price, created: Date.now(), order: o.order, salt: o.salt, hash: o.hash, pwPlain: o.pwPlain, approvedAt: 0, expiresAt: 0, paid: true, credited: false }); setUsers(us);
     const od = `<div class="od"><div><span>Mã đơn hàng</span><b>${o.order}</b><button type="button" class="cp" data-cp="${o.order}">Sao chép</button></div><div><span>Tên tài khoản</span><b>${esc(o.name)}</b></div><div><span>Gói thuê</span><b>${o.months} tháng</b></div><div><span>Số tiền</span><b>${fmtMoney(o.price)}</b></div><div><span>Thời gian tạo</span><b>${fmtTime(Date.now())}</b></div><div><span>Trạng thái</span><b style="color:#b45309">Đang xử lý</b></div></div>`;
     box.innerHTML = `<div class="pay-done"><div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h4>Đã ghi nhận thanh toán</h4><span class="st">● Đang xử lý</span>
       <div class="ct">Mọi thông tin chi tiết trạng thái đăng ký tài khoản vui lòng liên hệ Admin : Phạm Văn Hoà Programmer 🇻🇳 theo số điện thoại Zalo : <a href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">0869 719 516</a> hoặc email <a href="mailto:${email}">${email}</a></div>${od}</div>
       <div class="pay-btns"><button class="b-ok" id="payX">Đóng</button></div>`;
-    bindCopy(box);
+    bindCopy(box); toast('Đăng ký tài khoản thành công · chờ Admin xử lý', 'success');
     $('#payX').onclick = () => { end(); showAuth('login'); $('#lk_code').value = o.order; lookupOrder(); };
   };
 }
@@ -2490,8 +2547,8 @@ function payStart(o) {
 /* --- Admin: quản lý tài khoản thuê --- */
 const ST = [['processing', 'Đang xử lý'], ['approved', 'Đã duyệt'], ['rejected', 'Đã từ chối']];
 const IC = {
-  ok: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
-  no: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  ok: '<img src="https://img.icons8.com/3d-fluency/94/ok.png" alt="" draggable="false" onerror="this.replaceWith(document.createTextNode(\'✓\'))">',
+  no: '<img src="https://img.icons8.com/lollipop/48/delete-forever.png" alt="" draggable="false" onerror="this.replaceWith(document.createTextNode(\'✕\'))">',
   edit: '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
   del: '<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'
 };
@@ -2545,19 +2602,33 @@ function showAccounts() {
         <div><label>Trạng thái</label><select class="ac_s">${ST.map(x => `<option value="${x[0]}" ${x[0] === s ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></div><div class="sv"><button type="button" data-save>Lưu thay đổi</button></div></div>
       </div></div>`;
   };
-  modal(`<h4>${ic('user')} Quản lý tài khoản</h4><p class="acc-sum">Tổng ${us.length} tài khoản thuê</p>
+  modal(`<h4>${ic('acc')} Quản lý tài khoản</h4><p class="acc-sum">Tổng ${us.length} tài khoản thuê</p>
     <details class="acc-root"><summary>🛡 Admin gốc <span class="pill">Quản trị tối cao</span></summary>
       <div class="g3"><div><label>Tài khoản</label><input id="rt_u" value="${esc(rt.name)}"></div><div><label>Mật khẩu mới</label><input id="rt_p" placeholder="Để trống nếu giữ nguyên"></div><div><button class="b-ok" id="rt_save" type="button">Cập nhật</button></div></div>
+      <div class="g3"><div><label>Email chính chủ (mỗi dòng 1 email, dòng đầu là chính)</label><textarea id="rt_e" rows="3" inputmode="email" spellcheck="false" placeholder="ten@gmail.com">${esc([rt.email || ROOT_EMAIL, ...(rt.emails || [])].join('\n'))}</textarea></div><div><label>Số điện thoại chính chủ (mỗi dòng 1 số, dòng đầu là chính)</label><textarea id="rt_ph" rows="3" inputmode="tel" spellcheck="false" placeholder="0912345678">${esc([rt.phone || ROOT_PHONE, ...(rt.phones || [])].join('\n'))}</textarea></div><div></div></div>
+      <small>Tất cả email và số điện thoại này được giữ riêng cho Admin: người khác dùng trùng sẽ bị từ chối đăng ký.</small><br>
       <small>Sau khi cập nhật, hệ thống sẽ đăng xuất để bạn đăng nhập lại.</small></details>
     <div class="acc-tabs">${tabs}</div>
     ${accTab === 'topup' ? topupHtml() : (list.length ? list.map(row).join('') : '<div class="acc-empty">Chưa có tài khoản nào ở mục này.</div>')}${btns('Đóng')}`, true);
   $('#mc').onclick = close;
   $('#rt_save').onclick = async () => {
     const all = getUsers(), r = all.find(x => x.root), nu = $('#rt_u').value.trim(), pw = $('#rt_p').value;
+    const ems = [...new Set($('#rt_e').value.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean))], phs = [...new Set($('#rt_ph').value.split(/[\n,;]+/).map(x => normPhone(x.trim())).filter(Boolean))];
     if (!/^[A-Za-z0-9_.@-]{3,40}$/.test(nu)) return toast('Tên tài khoản không hợp lệ');
     if (all.some(x => x !== r && x.name.toLowerCase() === nu.toLowerCase())) return toast('Tên tài khoản đã tồn tại');
     if (pw && pw.length < 8) return toast('Mật khẩu tối thiểu 8 ký tự');
-    if (nu === r.name && !pw) return toast('Chưa có thay đổi nào', 'info');
+    if (!ems.length) return toast('Cần ít nhất 1 email chính chủ', 'error');
+    if (!phs.length) return toast('Cần ít nhất 1 số điện thoại chính chủ', 'error');
+    const be = ems.find(e => !isEmail(e)); if (be) return toast('Email không hợp lệ: ' + be, 'error');
+    const bp = phs.find(x => !isPhone(x)); if (bp) return toast('Số điện thoại không hợp lệ (10 số, bắt đầu bằng 0): ' + bp, 'error');
+    if (new Set(ems.map(emailKey)).size !== ems.length) return toast('Có email bị nhập trùng nhau', 'error');
+    if (new Set(phs.map(phoneKey)).size !== phs.length) return toast('Có số điện thoại bị nhập trùng nhau', 'error');
+    const te = ems.find(e => emailTaken(e, r)); if (te) return toast('Email ' + te + ' đã được tài khoản khác sử dụng', 'error');
+    const tp = phs.find(x => phoneTaken(x, r)); if (tp) return toast('Số điện thoại ' + tp + ' đã được tài khoản khác sử dụng', 'error');
+    const contactChanged = JSON.stringify([ems, phs]) !== JSON.stringify([[uEmail(r), ...(r.emails || [])], [uPhone(r), ...(r.phones || [])]]);
+    if (nu === r.name && !pw && !contactChanged) return toast('Chưa có thay đổi nào', 'info');
+    if (contactChanged) { r.email = ems[0]; r.emails = ems.slice(1); r.phone = phs[0]; r.phones = phs.slice(1); }
+    if (nu === r.name && !pw) { setUsers(all); toast('Đã cập nhật ' + ems.length + ' email và ' + phs.length + ' số điện thoại admin chính chủ', 'success'); return; }
     const old = r.name; if (pw) { r.salt = newSalt(); r.hash = await hashPw(pw, r.salt); }
     if (nu !== old) { devices.forEach(d => { if (d.owner === old) d.owner = nu; }); S.logs.forEach(l => { if (l.own === old) l.own = nu; }); r.name = nu; save(); }
     setUsers(all); doLogout('Đã cập nhật tài khoản admin gốc. Vui lòng đăng nhập lại.');
@@ -2581,6 +2652,8 @@ function showAccounts() {
     if (all.some(x => x !== u && x.name.toLowerCase() === nu.toLowerCase())) return toast('Tên tài khoản đã tồn tại');
     if (ph && !isPhone(ph)) return toast('Số điện thoại không hợp lệ (10 số, bắt đầu bằng 0)');
     if (em && !isEmail(em)) return toast('Email không hợp lệ');
+    if (em && emailTaken(em, u)) return toast('Email đã được tài khoản khác sử dụng', 'error');
+    if (ph && phoneTaken(ph, u)) return toast('Số điện thoại đã được tài khoản khác sử dụng', 'error');
     if (pw !== (u.pwPlain || '')) { if (!pwValid(pw)) return toast('Mật khẩu ≥8 ký tự, có chữ hoa và số'); u.salt = newSalt(); u.hash = await hashPw(pw, u.salt); u.pwPlain = pw; }
     if (st === 'approved' && !u.hash) return toast('Cần đặt mật khẩu trước khi duyệt');
     u.phone = ph; u.email = em; applyStatus(u, st);
@@ -2605,13 +2678,16 @@ function showAccounts() {
 /* --- Admin: giá thuê & mã QR --- */
 function showPaySettings() {
   if (ROLE !== 'admin') return;
-  modal(`<h4>⚙ Giá thuê &amp; mã QR thanh toán</h4><div class="fgrid"><div class="fsec">Giá thuê theo tháng (₫)</div>${RC.prices.map((p, i) => `<div><label>${i + 1} tháng</label><input class="pr" inputmode="numeric" value="${p ? (+p).toLocaleString('vi-VN') : ''}"></div>`).join('')}
+  modal(`<h4><img class="ic" src="https://img.icons8.com/3d-fluent/100/security-configuration.png" alt="" decoding="async" draggable="false" data-fb="⚙" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> Giá thuê &amp; mã QR thanh toán</h4><div class="fgrid"><div class="fsec">Giá thuê theo tháng (₫)</div>${RC.prices.map((p, i) => `<div><label>${i + 1} tháng</label><input class="pr" inputmode="numeric" value="${p ? (+p).toLocaleString('vi-VN') : ''}"></div>`).join('')}
     <div class="fsec">Ví &amp; phí thêm thiết bị</div><div style="grid-column:1/-1"><label>Phí mỗi thiết bị thêm mới (₫) · Admin gốc được miễn phí</label><input id="pfee" inputmode="numeric" value="${(+RC.devFee || 0).toLocaleString('vi-VN')}"></div>
-    <div><label>🎁 Ưu đãi khi nạp (% tặng thêm)</label><input id="pbonus" inputmode="decimal" value="${+RC.topupBonus || 0}"></div><div><label>Phí rút tiền (%)</label><input id="pwdfee" inputmode="decimal" value="${+RC.wdFee || 0}"></div>
+    <div><label>${ic('promo', 'ic-promo')} Khuyến mãi khi nạp (% tặng thêm)</label><input id="pbonus" inputmode="decimal" value="${+RC.topupBonus || 0}"></div><div><label>Phí rút tiền (%)</label><input id="pwdfee" inputmode="decimal" value="${+RC.wdFee || 0}"></div>
     <div style="grid-column:1/-1"><label>Số tiền rút tối thiểu (₫)</label><input id="pwdmin" inputmode="numeric" value="${(+RC.wdMin || 0).toLocaleString('vi-VN')}"></div>
+    <div class="fsec">Chữ chạy trên / dưới màn hình</div><div style="grid-column:1/-1"><label>Tốc độ chữ chạy (px/giây, 20–400 · số càng lớn chạy càng nhanh)</label><input id="ptk" inputmode="numeric" value="${+RC.tickSpeed || 80}"></div>
+    <div class="fsec">Mệnh giá nạp nhanh <span class="vnd">VND</span> (để trống ô nào thì ẩn ô đó)</div>${Array.from({ length: 10 }, (_, i) => { const v = quickAmts()[i]; return `<div><label>Mệnh giá ${i + 1} <span class="vnd">VND</span></label><input class="qk" inputmode="numeric" value="${v ? (+v).toLocaleString('vi-VN') : ''}"></div>`; }).join('')}
     <div class="fsec">Mã QR thanh toán</div><div style="grid-column:1/-1"><label>⏱ Thời gian hiển thị mã QR (phút, 1–120)</label><input id="pqt" inputmode="numeric" value="${+RC.qrTime || 15}"></div><div><label>Ngân hàng</label><input id="pbq" type="text" placeholder="🔍 Tìm ngân hàng…" autocomplete="off" spellcheck="false" style="margin-bottom:6px"><select id="pb">${BANKS.map(b => `<option value="${b[0]}" ${b[0] === RC.bank ? 'selected' : ''}>${b[1]}</option>`).join('')}</select></div><div><label>Số tài khoản</label><input id="pa" inputmode="numeric" value="${esc(RC.acc)}"></div>
     <div style="grid-column:1/-1"><label>Chủ tài khoản</label><input id="ph" value="${esc(RC.holder)}"></div>
     <div style="grid-column:1/-1"><label>Hoặc tải ảnh QR riêng (ưu tiên hơn) ${RC.qrImg ? '· <a href="#" id="pclr">Xoá ảnh QR riêng</a>' : ''}</label><input id="pf" type="file" accept="image/*"></div></div>${btns('Đóng', 'Lưu')}`, true);
+  document.querySelectorAll('#modal .qk').forEach(i => i.addEventListener('input', () => { const n = i.value.replace(/\D/g, ''); i.value = n ? (+n).toLocaleString('vi-VN') : ''; }));
   document.querySelectorAll('#modal .pr').forEach(i => i.addEventListener('input', () => { const n = i.value.replace(/\D/g, ''); i.value = n ? (+n).toLocaleString('vi-VN') : ''; }));
   ['#pfee', '#pwdmin'].forEach(s => $(s).addEventListener('input', e => { const n = e.target.value.replace(/[^0-9]/g, ''); e.target.value = n ? (+n).toLocaleString('vi-VN') : ''; }));
   const clr = $('#pclr'); if (clr) clr.onclick = e => { e.preventDefault(); RC.qrImg = ''; saveRC(); showPaySettings(); };
@@ -2625,9 +2701,11 @@ function showPaySettings() {
   });
   $('#mo').onclick = () => {
     RC.prices = [...document.querySelectorAll('#modal .pr')].map(i => +i.value.replace(/\D/g, '') || 0);
+    { const q = [...new Set([...document.querySelectorAll('#modal .qk')].map(i => +i.value.replace(/\D/g, '') || 0).filter(v => v > 0))].sort((a, b) => a - b); RC.quick = q.length ? q : defCfg().quick; }
+    RC.tickSpeed = Math.max(20, Math.min(400, +String($('#ptk').value).replace(/\D/g, '') || 80));
     RC.devFee = +String($('#pfee').value).replace(/[^0-9]/g, '') || 0; RC.topupBonus = pct($('#pbonus').value); RC.wdFee = pct($('#pwdfee').value); RC.wdMin = +String($('#pwdmin').value).replace(/[^0-9]/g, '') || 0; RC.qrTime = Math.max(1, Math.min(120, +String($('#pqt').value).replace(/\D/g, '') || 15)); RC.bank = $('#pb').value; RC.acc = $('#pa').value.replace(/\D/g, ''); RC.holder = $('#ph').value.trim().toUpperCase();
-    if (!RC.acc || !RC.holder) return toast('Nhập số tài khoản và tên chủ tài khoản');
-    const f = $('#pf').files[0], done = () => { saveRC(); close(); toast('Đã lưu giá thuê & mã QR'); };
+    if (!RC.acc || !RC.holder) return toast('Vui lòng nhập ' + (!RC.acc && !RC.holder ? 'Số tài khoản và Tên chủ tài khoản' : !RC.acc ? 'Số tài khoản' : 'Tên chủ tài khoản'));
+    const f = $('#pf').files[0], done = () => { saveRC(); close(); if (window.tkBuild) tkBuild(); toast('Đã lưu giá thuê & mã QR'); };
     if (f) { if (f.size > 400000) return toast('Ảnh QR tối đa 400KB'); const r = new FileReader(); r.onload = () => { RC.qrImg = r.result; done(); }; r.readAsDataURL(f); } else done();
   };
 }
@@ -2651,11 +2729,11 @@ function vUser(live) {
   fe('rg_user', m); return !m;
 }
 function vPhone() {
-  const v = $('#rg_phone').value.trim(); const m = !v ? 'Vui lòng nhập số điện thoại' : v.length < 10 ? 'Số điện thoại phải đủ 10 số' : !isPhone(v) ? 'Số điện thoại phải bắt đầu bằng số 0' : '';
+  const v = $('#rg_phone').value.trim(); const m = !v ? 'Vui lòng nhập số điện thoại' : v.length < 10 ? 'Số điện thoại phải đủ 10 số' : !isPhone(v) ? 'Số điện thoại phải bắt đầu bằng số 0' : phoneTaken(v) ? 'Số điện thoại đã được đăng ký hoặc thuộc về Admin – không thể đăng ký' : '';
   fe('rg_phone', m); return !m;
 }
 function vEmail() {
-  const v = $('#rg_email').value.trim(); const m = !v ? 'Vui lòng nhập email' : !v.includes('@') ? 'Email phải có ký tự @' : !isEmail(v) ? 'Email không hợp lệ (VD: ten@gmail.com)' : '';
+  const v = $('#rg_email').value.trim(); const m = !v ? 'Vui lòng nhập email' : !v.includes('@') ? 'Email phải có ký tự @' : !isEmail(v) ? 'Email không hợp lệ (VD: ten@gmail.com)' : emailTaken(v) ? 'Email đã được đăng ký hoặc thuộc về Admin – không thể đăng ký' : '';
   fe('rg_email', m); return !m;
 }
 function vPw() { const v = $('#rg_pw').value; const m = !v ? 'Vui lòng nhập mật khẩu' : !pwValid(v) ? 'Mật khẩu phải có ít nhất 8 ký tự, 1 chữ in hoa và 1 chữ số' : ''; fe('rg_pw', m); return !m; }
@@ -2667,7 +2745,7 @@ function genOrder() {
 }
 function enterApp(name) {
   $('#authScreen').classList.remove('show'); applyRole(name);
-  $('#curEmail').textContent = 'Xin chào, ' + name; $('#curUser').textContent = ROLE === 'admin' ? 'Quản trị viên gốc' : 'Tài khoản thuê'; if (ROLE === 'admin') $('#curAvatar').innerHTML = ic('dev', 'ic-av'); else $('#curAvatar').textContent = name.charAt(0).toUpperCase();
+  $('#curEmail').innerHTML = esc('Xin chào, ' + name) + ' ' + (ROLE === 'admin' ? ic('ushield', 'ic-sh') : ic('hello')); $('#curUser').textContent = ROLE === 'admin' ? 'Quản trị viên gốc' : 'Tài khoản thuê'; $('#curAvatar').innerHTML = ic(ROLE === 'admin' ? 'uadmin' : 'uuser', 'ic-av');
   $('#helloName').innerHTML = esc('Xin chào, ' + name) + ' ' + ic('hello', 'ic-hi'); $('#helloRole').textContent = ROLE === 'admin' ? 'Quản trị viên gốc' : 'Tài khoản thuê';
   $('#helloSub').textContent = new Date().toLocaleDateString(LCODE, { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }) + ' · Chúc bạn một ngày làm việc hiệu quả';
 }
@@ -2683,6 +2761,7 @@ function showAuth(tab) {
   if (tab === 'reg') fillTerms();
   $('#lg_err').textContent = ''; $('#rg_err').textContent = ''; $('#fp_err').textContent = '';
   ['lg_user', 'lg_pw', 'rg_user', 'rg_phone', 'rg_email', 'rg_pw', 'rg_pw2', 'rt_months', 'fp_user', 'fp_email', 'fp_pw', 'fp_pw2'].forEach(i => fe(i, ''));
+  tickAll();
 }
 document.querySelectorAll('[data-at]').forEach(b => b.onclick = () => showAuth(b.dataset.at));
 document.querySelectorAll('.pwtoggle').forEach(b => b.onclick = () => {
@@ -2707,6 +2786,7 @@ function regUpdate() {
 
 $('#regForm').addEventListener('submit', async e => {
   e.preventDefault(); $('#rg_err').textContent = '';
+  if (srvOff()) { $('#rg_err').textContent = srvMsg(); toast(srvMsg(), 'error'); return; }
   let first = null;
   [['rg_user', vUser], ['rg_phone', vPhone], ['rg_email', vEmail], ['rg_pw', vPw], ['rg_pw2', vPw2]].forEach(([id, f]) => { if (!f() && !first) first = id; });
   const m = +$('#rt_months').value, price = +RC.prices[m - 1] || 0;
@@ -2716,8 +2796,10 @@ $('#regForm').addEventListener('submit', async e => {
     fe('rg_pw', 'Mật khẩu yếu: cần ít nhất 8 ký tự, 1 chữ in hoa và 1 chữ số');
     if (!first) first = 'rg_pw';
   }
-  if (first) { focusBad(first); toast('Không thể tạo tài khoản: vui lòng hoàn thiện các mục bắt buộc, đặc biệt là mật khẩu đủ mạnh.', 'error'); return; }
-  if (!(await slideCaptcha())) { toast('Bạn chưa hoàn thành xác thực', 'error'); return; }
+  if (first) {
+    const NM = { rg_user: 'Tên đăng nhập', rg_phone: 'Số điện thoại', rg_email: 'Email', rg_pw: 'Mật khẩu', rg_pw2: 'Nhập lại mật khẩu', rt_months: 'Thời hạn thuê' };
+    const miss = Object.keys(NM).filter(id => { const el = document.getElementById(id === 'rt_months' ? 'termList' : id); return el && el.classList.contains('bad'); });
+    focusBad(first); const t = 'Chưa hợp lệ / chưa nhập: ' + miss.map(id => NM[id]).join(', '); $('#rg_err').textContent = t; toast(t, 'error'); return; }
   const name = $('#rg_user').value.trim(), pw = $('#rg_pw').value, salt = newSalt(), hash = await hashPw(pw, salt);
   payStart({ name, months: m, price, salt, hash, pwPlain: pw, phone: normPhone($('#rg_phone').value.trim()), email: $('#rg_email').value.trim() });
 });
@@ -2740,35 +2822,38 @@ $('#loginForm').addEventListener('submit', async e => {
   if (logging) return;
   const name = $('#lg_user').value.trim(), pw = $('#lg_pw').value, err = m => { $('#lg_err').textContent = m; if (m) toast(m, 'error'); };
   fe('lg_user', ''); fe('lg_pw', '');
-  if (!name) { fe('lg_user', 'Vui lòng nhập tên đăng nhập'); focusBad('lg_user'); return err('Vui lòng điền đầy đủ thông tin đăng nhập'); }
-  if (!pw) { fe('lg_pw', 'Vui lòng nhập mật khẩu'); focusBad('lg_pw'); return err('Vui lòng điền đầy đủ thông tin đăng nhập'); }
-  if (!(await slideCaptcha())) return err('Bạn chưa hoàn thành xác thực');
+  if (!name && !pw) { fe('lg_user', 'Vui lòng nhập tên đăng nhập'); fe('lg_pw', 'Vui lòng nhập mật khẩu'); focusBad('lg_user'); return err('Chưa nhập: Tên đăng nhập, Mật khẩu'); }
+  if (!name) { fe('lg_user', 'Vui lòng nhập tên đăng nhập'); focusBad('lg_user'); return err('Chưa nhập: Tên đăng nhập'); }
+  if (!pw) { fe('lg_pw', 'Vui lòng nhập mật khẩu'); focusBad('lg_pw'); return err('Chưa nhập: Mật khẩu'); }
   logging = true;
   const btn = $('#loginForm .submit'); btn.classList.add('busy');
   const L = Loader.start({ kind: 'in', title: 'Đang đăng nhập', sub: name, steps: ['Xác thực thông tin đăng nhập', 'Kiểm tra quyền truy cập', 'Đồng bộ dữ liệu thiết bị', 'Khởi tạo không gian làm việc'] });
   try {
-    L.step(0); await sleep(420);
+    L.step(0);
     const u = getUsers().find(x => x.name.toLowerCase() === name.toLowerCase());
+    const hP = u && u.hash ? hashPw(pw, u.salt) : null; /* băm mật khẩu song song với hiệu ứng */
+    await sleep(130);
     let fail = '';
     if (!u) fail = 'Sai tên đăng nhập hoặc mật khẩu';
     else if (!isAdminU(u) && u.status !== 'approved') fail = u.status === 'rejected' ? 'Tài khoản đã bị từ chối. Vui lòng liên hệ Admin.' : 'Tài khoản đang chờ Admin duyệt, chưa thể đăng nhập.';
+    else if (!isAdminU(u) && srvOff()) fail = srvMsg();
     else if (!isAdminU(u) && MT().on) fail = maintMsg();
     else if (!isAdminU(u) && (u.banned || u.locked)) fail = 'Tài khoản đã bị khoá. Vui lòng liên hệ Admin.';
     else if (!canLogin(u)) fail = 'Tài khoản đã hết thời gian thuê. Vui lòng liên hệ Admin để gia hạn.';
-    else if (!u.hash || (await hashPw(pw, u.salt)) !== u.hash) fail = 'Sai tên đăng nhập hoặc mật khẩu';
+    else if (!u.hash || (await hP) !== u.hash) fail = 'Sai tên đăng nhập hoặc mật khẩu';
     if (fail) {
-      L.ko('Đăng nhập thất bại', fail); await sleep(1000); L.hide();
+      L.ko('Đăng nhập thất bại', fail); await sleep(650); L.hide();
       const bx = $('#authScreen .authbox'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
       setTimeout(() => bx.classList.remove('shake'), 500);
       return err(fail);
     }
-    L.step(1); await sleep(400);
+    L.step(1); await sleep(130);
     saveSession(u.name, $('#lg_remember').checked);
-    L.step(2); $('#lg_pw').value = ''; enterApp(u.name); render(); renderLog(); await sleep(450);
-    L.step(3); await sleep(350);
-    L.ok('Đăng nhập thành công', 'Xin chào, ' + u.name); await sleep(750);
+    L.step(2); $('#lg_pw').value = ''; enterApp(u.name); render(); renderLog(); await sleep(150);
+    L.step(3); await sleep(110);
+    L.ok('Đăng nhập thành công', 'Xin chào, ' + u.name); await sleep(380);
     document.body.classList.add('app-in'); L.hide();
-    setTimeout(() => document.body.classList.remove('app-in'), 1000);
+    setTimeout(() => document.body.classList.remove('app-in'), 700);
     toast('Xin chào, ' + u.name + '! Đăng nhập thành công.', 'success');
   } catch (x) {
     L.hide(); err('Đã xảy ra lỗi, vui lòng thử lại');
@@ -2784,13 +2869,16 @@ $('#logoutBtn').onclick = () => {
   const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
   const open = () => {
     $('#mpName').textContent = ($('#curEmail').textContent || '').replace(/^Xin chào,\s*/, '') || '—';
-    $('#mpRole').textContent = $('#curUser').textContent || '';
+    const adm = ROLE === 'admin'; $('#mpAv').innerHTML = ic(adm ? 'uadmin' : 'uuser', 'ic-mp');
+    $('#mpRole').innerHTML = esc($('#curUser').textContent || '') + (adm ? ' ' + ic('ushield', 'ic-sh') : '');
     pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
   };
   btn.addEventListener('click', e => { e.stopPropagation(); pop.hidden ? open() : close(); });
   document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('#userMenu')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });
   $('#switchBtn').onclick = () => { close(); doLogout('Hãy đăng nhập bằng tài khoản khác'); };
+  $('#supportBtn').onclick = () => { close(); showSupport(); };
+  $('#addAccBtn').onclick = () => { close(); try { sessionStorage.setItem('mdm-open-reg', '1'); } catch (x) {} doLogout('Mời bạn đăng ký thêm tài khoản mới'); };
 })();
 async function resetRootOnce() {
   try { if (localStorage.getItem('mdm-root-reset-2')) return; } catch (e) {}
@@ -2809,7 +2897,8 @@ resetRootOnce().then(ensureRoot).then(function initAuth() {
   const cur = readSession();
   const users = getUsers();
   if (cur && users.some(u => u.name === cur && canLogin(u))) { saveSession(cur, (() => { try { return JSON.parse(localStorage.getItem(SESS_KEY) || '{}').remember; } catch (x) { return false; } })()); return enterApp(cur); }
-  showAuth(users.length ? 'login' : 'reg');
+  let wantReg = false; try { wantReg = !!sessionStorage.getItem('mdm-open-reg'); sessionStorage.removeItem('mdm-open-reg'); } catch (x) {}
+  showAuth(wantReg || !users.length ? 'reg' : 'login');
 });
 
 setTimeout(() => { try { const f = sessionStorage.getItem('mdm-flash'); if (f) { sessionStorage.removeItem('mdm-flash'); toast(f, 'info'); } } catch (x) {} }, 400);
@@ -2834,7 +2923,10 @@ $('#fpForm').addEventListener('submit', async e => {
   if (!em) bad('fp_email', 'Vui lòng nhập email đã đăng ký'); else if (!isEmail(em)) bad('fp_email', 'Email không hợp lệ');
   if (!pw) bad('fp_pw', 'Vui lòng nhập mật khẩu mới'); else if (!pwValid(pw)) bad('fp_pw', 'Mật khẩu phải có ít nhất 8 ký tự, 1 chữ in hoa và 1 chữ số');
   if (!pw2) bad('fp_pw2', 'Vui lòng nhập lại mật khẩu mới'); else if (pw2 !== pw) bad('fp_pw2', 'Mật khẩu nhập lại không khớp');
-  if (first) { focusBad(first); return; }
+  if (first) {
+    const NM = { fp_user: 'Tên đăng nhập', fp_email: 'Email đã đăng ký', fp_pw: 'Mật khẩu mới', fp_pw2: 'Nhập lại mật khẩu mới' };
+    const miss = Object.keys(NM).filter(id => document.getElementById(id).classList.contains('bad')); focusBad(first);
+    const t = 'Chưa hợp lệ / chưa nhập: ' + miss.map(id => NM[id]).join(', '); $('#fp_err').textContent = t; toast(t, 'error'); return; }
   const all = getUsers(), u = all.find(x => x.name.toLowerCase() === name.toLowerCase());
   if (!u) { bad('fp_user', 'Tên đăng nhập không tồn tại'); focusBad('fp_user'); return; }
   if (isAdminU(u)) { bad('fp_user', 'Tài khoản quản trị không hỗ trợ đổi mật khẩu tại đây'); focusBad('fp_user'); return; }
@@ -2874,6 +2966,7 @@ $('#lk_code').addEventListener('input', () => { const v = $('#lk_code').value.tr
   function lock(on) {
     bar.classList.toggle('show', on);
     document.documentElement.classList.toggle('ck-locked', on);
+    document.documentElement.classList.toggle('ck-ok', !on && ok());
     others().forEach(el => { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
     if (on) { deny.hidden = true; setTimeout(() => { try { $('#ckYes').focus(); } catch (e) {} }, 50); }
   }
@@ -2948,14 +3041,15 @@ function chargeDevice(d) {
 /* ví của tôi (tài khoản thuê) */
 function showWallet() {
   if (!CUR) return;
+  if (mtFeat('topup')) return;
   const u = meUser() || {}, b = +u.balance || 0, fee = isFree() ? 0 : devFee();
   const tops = getTopups().filter(x => x.user === CUR).sort((a, c) => c.t - a.t).slice(0, 8);
   const stTxt = { pending: ['Chờ duyệt', 'wait'], approved: ['Đã cộng', 'ok'], rejected: ['Từ chối', 'no'] };
   modal(`<h4>${ic('wallet')} Ví của tôi</h4>
     <div class="wal-card"><small>Số dư khả dụng</small><b>${fmtMoney(b)}</b><span>Phí thêm 1 thiết bị: ${fee ? fmtMoney(fee) : 'Miễn phí'}${fee ? ` · đủ cho ${Math.floor(b / fee)} thiết bị` : ''}</span></div>
-    ${(!isFree() && +RC.topupBonus) ? `<div class="walnote ok">🎁 Ưu đãi nạp tiền: <b>tặng thêm +${+RC.topupBonus}%</b> số tiền nạp</div>` : ''}<label>Số tiền muốn nạp (₫)</label><input id="wa" inputmode="numeric" placeholder="Tối thiểu 10.000">
-    <div class="wal-quick">${[50000, 100000, 200000, 500000, 1000000].map(v => `<button type="button" data-v="${v}">${(v / 1000).toLocaleString('vi-VN')}k</button>`).join('')}</div>
-    <button class="b-ok wal-go" id="wgo" type="button">Nạp tiền qua QR</button>
+    ${(!isFree() && +RC.topupBonus) ? `<div class="walnote ok promo">${ic('promo', 'ic-promo')} Khuyến mãi nạp tiền: <b>tặng thêm +${+RC.topupBonus}%</b> số tiền nạp</div>` : ''}<label>Số tiền muốn nạp (₫)</label><input id="wa" inputmode="numeric" placeholder="Tối thiểu 10.000">
+    <div class="wal-quick">${quickAmts().map(v => `<button type="button" data-v="${v}">${vnd(v)}</button>`).join('')}</div>
+    <button class="b-ok wal-go" id="wgo" type="button">Nạp tiền qua QR${(!isFree() && +RC.topupBonus) ? ` ${ic('promo', 'ic-promo')} +${+RC.topupBonus}%` : ''}</button>
     <button class="b-cancel wal-wd" id="wwd" type="button">${ic('bank')} Rút tiền về ngân hàng</button>
     ${tops.length ? `<div class="fsec" style="margin-top:14px">Yêu cầu nạp gần đây</div>${tops.map(x => `<div class="wl"><div><b>+${fmtMoney(x.amount)}</b><small>${esc(x.order)} · ${fmtTime(x.t)}</small></div><span class="wst ${stTxt[x.status][1]}">${stTxt[x.status][0]}</span></div>`).join('')}` : ''}
     ${wdRecent()}
@@ -2965,7 +3059,7 @@ function showWallet() {
   $('#wwd').onclick = showWithdraw;
   $('#wa').addEventListener('input', e => fmtInput(e.target));
   document.querySelectorAll('#modal .wal-quick button').forEach(x => x.onclick = () => { $('#wa').value = (+x.dataset.v).toLocaleString('vi-VN'); });
-  $('#wgo').onclick = () => { const a = digits($('#wa').value); if (a < 10000) return toast('Số tiền nạp tối thiểu 10.000 ₫', 'warn'); if (a > 100000000) return toast('Số tiền nạp tối đa 100.000.000 ₫', 'warn'); close(); if (isFree()) return adminTopup(a); topupStart(a); };
+  $('#wgo').onclick = () => { const a = digits($('#wa').value); if (!a) { $('#wa').focus(); return toast('Vui lòng nhập Số tiền muốn nạp', 'warn'); } if (a < 10000) return toast('Số tiền nạp tối thiểu 10.000 ₫', 'warn'); if (a > 100000000) return toast('Số tiền nạp tối đa 100.000.000 ₫', 'warn'); close(); if (isFree()) return adminTopup(a); topupStart(a); };
 }
 function genTopupCode() {
   const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', used = getTopups().map(x => x.order); let c;
@@ -2977,7 +3071,7 @@ function topupStart(amount) {
   const row = (k, v, cp, hl) => `<div class="pr${hl ? ' hl' : ''}"><span>${k}</span><b>${esc(v)}</b>${cp ? `<button type="button" class="cp" data-cp="${esc(cp)}">Sao chép</button>` : ''}</div>`;
   box.className = 'modal pay';
   box.innerHTML = `<div class="pay-h"><div class="pay-ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></div><div><h4>Nạp tiền vào ví</h4><p>Tài khoản <b>${esc(CUR)}</b></p></div></div>
-    ${vqCard({ amount, memo, extra: bonus ? vqRow('🎁 Ưu đãi +' + bp + '%', '+' + fmtMoney(bonus)) + vqRow('Ví nhận được', fmtMoney(amount + bonus)) : '' })}
+    ${vqCard({ amount, memo, extra: bonus ? vqRow(ic('promo', 'ic-promo') + ' Khuyến mãi +' + bp + '%', '+' + fmtMoney(bonus)) + vqRow('Ví nhận được', fmtMoney(amount + bonus)) : '' })}
     <ol class="pay-steps"><li>Quét mã bằng ứng dụng ngân hàng</li><li>Chuyển <b>đúng số tiền và nội dung</b></li><li>Bấm “Tôi đã chuyển khoản” để Admin xét duyệt cộng tiền</li></ol>
     ${vqBtns()}`;
   ov.classList.add('show'); bindCopy(box); vqBind(box, { amount, memo });
@@ -2988,9 +3082,9 @@ function topupStart(amount) {
     const t = getTopups(); t.push({ id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), user: CUR, amount, order: memo, status: 'pending', t: Date.now(), seen: false, bonusPct: bp, bonus }); setTopups(t);
     box.innerHTML = `<div class="pay-done"><div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h4>Đã gửi yêu cầu nạp tiền</h4><span class="st">● Chờ Admin duyệt</span>
       <div class="ct">Tiền sẽ được cộng vào ví ngay sau khi Admin xác nhận đã nhận chuyển khoản. Cần hỗ trợ nhanh, liên hệ Zalo <a href="https://zalo.me/0869719516" target="_blank" rel="noopener">0869 719 516</a>.</div>
-      <div class="od"><div><span>Mã nạp tiền</span><b>${memo}</b></div><div><span>Số tiền</span><b>${fmtMoney(amount)}</b></div>${bonus ? `<div><span>Ưu đãi +${bp}%</span><b>+${fmtMoney(bonus)}</b></div>` : ''}<div><span>Thời gian</span><b>${fmtTime(Date.now())}</b></div></div></div><div class="pay-btns"><button class="b-ok" id="payX">Đóng</button></div>`;
+      <div class="od"><div><span>Mã nạp tiền</span><b>${memo}</b></div><div><span>Số tiền</span><b>${fmtMoney(amount)}</b></div>${bonus ? `<div><span>${ic('promo', 'ic-promo')} Khuyến mãi +${bp}%</span><b>+${fmtMoney(bonus)}</b></div>` : ''}<div><span>Thời gian</span><b>${fmtTime(Date.now())}</b></div></div></div><div class="pay-btns"><button class="b-ok" id="payX">Đóng</button></div>`;
     $('#payX').onclick = () => { ov.classList.remove('show'); showWallet(); };
-    pollWallet(true);
+    pollWallet(true); toast(`Gửi yêu cầu nạp ${fmtMoney(amount)} thành công · chờ Admin duyệt`, 'success');
   };
 }
 
@@ -2998,7 +3092,7 @@ function topupStart(amount) {
 function topupHtmlOld() {
   const all = getTopups().sort((a, b) => b.t - a.t), p = all.filter(x => x.status === 'pending'), h = all.filter(x => x.status !== 'pending').slice(0, 15);
   const card = x => `<div class="ar" data-tp="${esc(x.id)}"><div class="ar-main"><span class="sti ${x.status === 'approved' ? 'ok' : x.status === 'rejected' ? 'no' : 'wait'}">${x.status === 'pending' ? '<i class="spin"></i>' : x.status === 'approved' ? IC.ok : IC.no}</span>
-    <div class="ar-info"><b>${esc(x.user)} · +${fmtMoney(x.amount)}${x.bonus ? ` <span class="pill">🎁 +${fmtMoney(x.bonus)}</span>` : ''}</b><small>Mã: ${esc(x.order)}</small><small>${fmtTime(x.t)}</small></div>
+    <div class="ar-info"><b>${esc(x.user)} · +${fmtMoney(x.amount)}${x.bonus ? ` <span class="pill">${ic('promo', 'ic-promo')} +${fmtMoney(x.bonus)}</span>` : ''}</b><small>Mã: ${esc(x.order)}</small><small>${fmtTime(x.t)}</small></div>
     <div class="ar-act">${x.status === 'pending' ? `<button type="button" class="ib ok" data-tp-ok title="Xác nhận đã nhận tiền · cộng ví">${IC.ok}</button><button type="button" class="ib no" data-tp-no title="Từ chối">${IC.no}</button>` : ''}</div></div></div>`;
   return (p.length ? p.map(card).join('') : '<div class="acc-empty">Không có yêu cầu nạp tiền nào đang chờ.</div>') + (h.length ? `<div class="fsec" style="margin:12px 0 8px">Đã xử lý gần đây</div>${h.map(card).join('')}` : '');
 }
@@ -3022,8 +3116,8 @@ function showWalletAdmin(name) {
   $('#mc').onclick = showAccounts;
   $('#wm').addEventListener('input', e => fmtInput(e.target));
   document.querySelectorAll('#modal [data-op]').forEach(b => b.onclick = () => {
-    const op = b.dataset.op, a = digits($('#wm').value); if (!a && op !== 'set') return toast('Nhập số tiền hợp lệ', 'warn');
-    if (op === 'set' && $('#wm').value.trim() === '') return toast('Nhập số dư muốn đặt', 'warn');
+    const op = b.dataset.op, a = digits($('#wm').value); if (!a && op !== 'set') return toast('Vui lòng nhập Số tiền hợp lệ', 'warn');
+    if (op === 'set' && $('#wm').value.trim() === '') return toast('Vui lòng nhập Số dư muốn đặt', 'warn');
     const r = changeBalance(name, op, a, $('#wn').value.trim() || (op === 'add' ? 'Admin cộng tiền' : op === 'sub' ? 'Admin trừ tiền' : 'Admin đặt lại số dư'));
     if (!r.ok) return toast(r.msg, 'error');
     toast(`Số dư của ${name}: ${fmtMoney(r.bal)}`, 'success'); showWalletAdmin(name); pollWallet(true);
@@ -3063,10 +3157,12 @@ function genWdCode() {
   return c;
 }
 function showWithdraw() {
+  if (mtFeat('withdraw')) return;
   const fp = isFree() ? 0 : (+RC.wdFee || 0), mn = isFree() ? 1 : (+RC.wdMin || 0), bal = Math.max(0, myBal() - wdHold(CUR));
   const last = getWds().filter(x => x.user === CUR).sort((a, b) => b.t - a.t)[0] || {};
   modal(`<h4>${ic('bank')} Rút tiền về ngân hàng</h4>
     <div class="wal-card"><small>Số dư có thể rút</small><b>${fmtMoney(bal)}</b><span>Phí rút ${fp}% · Tối thiểu ${fmtMoney(mn)}</span></div>
+    ${fp === 0 ? `<div class="walnote ok promo">${ic('promo', 'ic-promo')} Khuyến mãi: <b>miễn phí rút tiền</b></div>` : ''}
     <label>Ngân hàng nhận tiền</label>
     <div class="bkpick"><input id="wdq" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bklist" placeholder="🔍 Gõ để tìm ngân hàng (VD: Vietcombank, MB, Agribank…)" autocomplete="off" spellcheck="false"><input type="hidden" id="wdb" value=""><ul class="bklist" id="bklist" role="listbox" hidden></ul><div class="bkok" id="bksel" hidden></div></div>
     <label>Số tài khoản</label><input id="wdn" inputmode="numeric" maxlength="19" placeholder="Số tài khoản ngân hàng" value="${esc(last.acc || '')}">
@@ -3117,10 +3213,12 @@ function showWithdraw() {
   $('#mo').onclick = () => {
     const err = m => { $('#wderr').textContent = m; return false; };
     const bank = $('#wdb').value, acc = $('#wdn').value.trim(), holder = $('#wdh').value.trim().replace(/\s+/g, ' '), a = digits($('#wdm').value);
-    if (!bank) { $('#wdq').focus(); return err('Vui lòng chọn ngân hàng'); }
-    if (!/^\d{6,19}$/.test(acc)) return err('Số tài khoản phải từ 6 đến 19 chữ số');
-    if (holder.length < 3) return err('Nhập tên chủ tài khoản (không dấu)');
-    if (!a) return err('Nhập số tiền muốn rút');
+    if (!bank) { $('#wdq').focus(); return err('Vui lòng chọn Ngân hàng nhận tiền'); }
+    if (!acc) { $('#wdn').focus(); return err('Vui lòng nhập Số tài khoản'); }
+    if (!/^\d{6,19}$/.test(acc)) { $('#wdn').focus(); return err('Số tài khoản phải từ 6 đến 19 chữ số'); }
+    if (!holder) { $('#wdh').focus(); return err('Vui lòng nhập Tên chủ tài khoản (không dấu)'); }
+    if (holder.length < 3) { $('#wdh').focus(); return err('Tên chủ tài khoản quá ngắn (không dấu)'); }
+    if (!a) { $('#wdm').focus(); return err('Vui lòng nhập Số tiền muốn rút'); }
     if (a < mn) return err(`Số tiền rút tối thiểu ${fmtMoney(mn)}`);
     if (a > bal) return err(isFree() ? 'Số dư ví không đủ' : 'Số dư ví không đủ (đã tính các lệnh rút đang chờ duyệt)');
     const fee = Math.round(a * fp / 100), net = a - fee, order = genWdCode();
@@ -3133,7 +3231,7 @@ function showWithdraw() {
       <div class="ct">Số dư ví của bạn chưa bị trừ cho đến khi Admin duyệt lệnh rút. Nếu Admin từ chối, số dư giữ nguyên.</div>
       <div class="od"><div><span>Mã rút tiền</span><b>${order}</b></div><div><span>Ngân hàng</span><b>${esc(bankLabel(bank))}</b></div><div><span>Số tài khoản</span><b>${esc(acc)}</b></div><div><span>Chủ tài khoản</span><b>${esc(holder)}</b></div><div><span>Phí rút (${fp}%)</span><b>${fmtMoney(fee)}</b></div><div><span>Thực nhận</span><b>${fmtMoney(net)}</b></div></div></div>
       <div class="btns"><button class="b-ok" id="mo2">Về ví của tôi</button></div>`);
-    $('#mo2').onclick = showWallet;
+    $('#mo2').onclick = showWallet; toast(`Gửi yêu cầu rút ${fmtMoney(a)} thành công · chờ Admin duyệt`, 'success');
   };
 }
 /* admin: nạp + rút */
@@ -3180,12 +3278,12 @@ function adminNotify(first) {
 }
 function userNotify() {
   const all = getTopups(), mine = all.filter(x => x.user === CUR && x.status !== 'pending' && !x.seen);
-  mine.forEach(x => { x.seen = true; toast(x.status === 'approved' ? `✅ Nạp ${fmtMoney(x.amount)} thành công` : `❌ Yêu cầu nạp ${fmtMoney(x.amount)} bị từ chối`, x.status === 'approved' ? 'success' : 'warn'); });
+  mine.forEach(x => { x.seen = true; toast(x.status === 'approved' ? `Nạp ${fmtMoney(x.amount)} thành công` : `❌ Yêu cầu nạp ${fmtMoney(x.amount)} bị từ chối`, x.status === 'approved' ? 'success' : 'warn'); });
   if (mine.length) setTopups(all);
   const wa = getWds(), wm = wa.filter(x => x.user === CUR && x.status !== 'pending' && !x.seen);
-  wm.forEach(x => { x.seen = true; toast(x.status === 'approved' ? `✅ Rút tiền ${fmtMoney(x.net)} đã được chuyển về ${x.bankName}` : `❌ Yêu cầu rút ${fmtMoney(x.amount)} bị từ chối · số dư ví không đổi`, x.status === 'approved' ? 'success' : 'warn'); });
+  wm.forEach(x => { x.seen = true; toast(x.status === 'approved' ? `Rút tiền ${fmtMoney(x.net)} thành công · đã được chuyển về ${x.bankName}` : `❌ Yêu cầu rút ${fmtMoney(x.amount)} bị từ chối · số dư ví không đổi`, x.status === 'approved' ? 'success' : 'warn'); });
   if (wm.length) setWds(wa);
-  const b = myBal(); if (lastBalSeen !== null && b > lastBalSeen && !mine.some(x => x.status === 'approved') && !wm.some(x => x.status === 'rejected')) toast(`💰 Số dư ví được cập nhật: ${fmtMoney(b)}`, 'info'); lastBalSeen = b;
+  const b = myBal(); if (lastBalSeen !== null && b > lastBalSeen && !mine.some(x => x.status === 'approved') && !wm.some(x => x.status === 'rejected')) toast(`Số dư ví được cập nhật thành công: ${fmtMoney(b)}`, 'success'); lastBalSeen = b;
 }
 function pollWallet() {
   if (!CUR) return;
@@ -3438,6 +3536,7 @@ ngày|days|天
 Khóa app|Lock apps|锁定应用
 Khóa|Lock|锁定
 🔓 Mở|🔓 Unlock|🔓 解锁
+Mở|Unlock|解锁
 Mở khóa|Unlock|解锁
 Định vị|Locate|定位
 Gia hạn|Renew|续期
@@ -3582,19 +3681,108 @@ function tr(s) { if (LANG === 'vi' || !s) return s; for (const [a, b] of DICT) i
   setInterval(() => { document.title = tr(document.title); }, 2000);
 })();
 
+
+/* --- icon tick nhỏ cạnh tên trường khi nhập liệu hợp lệ --- */
+const OKV = {
+  lg_user: v => !!v, lg_pw: v => !!v,
+  rg_user: v => isUserName(v) && !/admin/i.test(v) && !getUsers().some(u => u.name.toLowerCase() === v.toLowerCase()),
+  rg_phone: v => isPhone(v) && !phoneTaken(v), rg_email: v => isEmail(v) && !emailTaken(v),
+  rg_pw: v => pwValid(v), rg_pw2: v => !!v && pwValid(v) && v === ($('#rg_pw') || {}).value,
+  fp_user: v => !!v, fp_email: v => isEmail(v), fp_pw: v => pwValid(v), fp_pw2: v => !!v && pwValid(v) && v === ($('#fp_pw') || {}).value,
+  f_name: v => !!v, f_model: v => !!v, f_serial: v => /^[A-Za-z0-9]{10,12}$/.test(v),
+  f_imei: v => /^\d{15}$/.test(v.replace(/\s/g, '')), f_iccid: v => /^\d{18,20}$/.test(v.replace(/\s/g, '')),
+  f_meid: v => /^[0-9A-Fa-f]{14}$/.test(v.replace(/[\s:]/g, '')), f_phone: v => isPhone(normPhone(v)),
+  wdn: v => /^\d{6,19}$/.test(v), wdh: v => v.trim().length >= 3, wdm: v => digits(v) > 0, wa: v => digits(v) >= 10000
+};
+const TK_SKIP = { checkbox: 1, radio: 1, file: 1, range: 1, button: 1, submit: 1, reset: 1, color: 1, hidden: 1, image: 1, date: 1 };
+const tkField = el => !!el && !!el.tagName && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !TK_SKIP[(el.type || 'text').toLowerCase()])) && el.id !== 'q' && !el.readOnly && !el.disabled && !!el.closest('#authScreen,#modal');
+function tickOne(el, left) {
+  if (!tkField(el)) return;
+  const f = OKV[el.id]; let ok = false;
+  /* chỉ hiện tick khi đã nhập xong và rời sang ô khác; đang gõ thì ẩn */
+  const v = String(el.value).trim();
+  try { ok = !!v && (!!left || el.classList.contains('okf')) && (f ? f(v) : !el.classList.contains('bad') && (!el.checkValidity || el.checkValidity())); } catch (e) {}
+  const sib = el.nextElementSibling, hasBtn = el.type === 'password' || (sib && sib.tagName === 'BUTTON');
+  el.classList.toggle('okf', ok); el.classList.toggle('okf-r', ok && !!hasBtn);
+}
+const tickAll = () => Object.keys(OKV).forEach(id => { const e = document.getElementById(id); if (e) tickOne(e); });
+document.addEventListener('input', e => { const t = e.target; if (!t || !tkField(t)) return; t.classList.remove('okf', 'okf-r'); if (t.id === 'rg_pw') tickOne($('#rg_pw2')); if (t.id === 'fp_pw') tickOne($('#fp_pw2')); }, true);
+document.addEventListener('focusout', e => { const t = e.target; if (!tkField(t)) return; setTimeout(() => tickOne(t, true), 0); }, true);
+new MutationObserver(() => { if (document.querySelector('#modal [id^=f_],#modal #wdn,#modal #wa')) tickAll(); }).observe($('#modal'), { childList: true, subtree: true });
+
+/* --- hỗ trợ: Admin thêm tuỳ ý mạng xã hội / email / điện thoại / web --- */
+const SUP_TYPES = { facebook: ['Facebook', 'fb'], zalo: ['Zalo', 'zalo'], telegram: ['Telegram', 's_telegram'], tiktok: ['TikTok', 's_tiktok'], youtube: ['YouTube', 's_youtube'], instagram: ['Instagram', 's_instagram'], email: ['Email', 's_email'], phone: ['Điện thoại', 's_phone'], other: ['Khác (web / mạng xã hội khác)', 's_web'] };
+const supList = () => Array.isArray(RC.supports) ? RC.supports : [{ type: 'facebook', value: RC.supFb || '' }, { type: 'zalo', value: RC.supZalo || '' }, { type: 'email', value: ROOT_EMAIL }];
+/* Trả về liên kết hợp lệ (https:, mailto:, tel:) hoặc '' */
+function supUrl(v, type) {
+  v = String(v || '').trim(); if (!v) return '';
+  if (type === 'email') return isEmail(v) ? 'mailto:' + v : '';
+  if (type === 'phone') { const n = normPhone(v); return /^\+?\d{8,15}$/.test(n) ? 'tel:' + n : ''; }
+  if (type === 'zalo' && /^\+?\d{9,12}$/.test(v.replace(/[\s.]/g, ''))) return 'https://zalo.me/' + normPhone(v).replace(/\D/g, '');
+  if (type === 'telegram' && /^@?[A-Za-z0-9_]{4,32}$/.test(v)) return 'https://t.me/' + v.replace(/^@/, '');
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  try { const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : ''; } catch (e) { return ''; }
+}
+const supShow = it => it.type === 'email' || it.type === 'phone' ? String(it.value).trim() : supUrl(it.value, it.type).replace(/^https?:\/\//, '');
+function showSupport(draft) {
+  const adm = ROLE === 'admin', list = draft || supList();
+  const rows = (adm && draft ? list : supList()).map(it => ({ it, url: supUrl(it.value, it.type) })).filter(x => x.url);
+  const view = rows.length ? rows.map(({ it, url }) => { const t = SUP_TYPES[it.type] || SUP_TYPES.other, nm = it.type === 'other' && it.label ? it.label : t[0];
+    return `<a class="sup-row" href="${esc(url)}" ${/^https?:/.test(url) ? 'target="_blank" rel="noopener noreferrer"' : ''}>${ic(t[1], 'ic-sup')}<span><b>${esc(nm)}</b><small>${esc(supShow(it))}</small></span><i>Mở ↗</i></a>`; }).join('')
+    : '<div class="sup-row off"><span><b>Chưa có kênh hỗ trợ</b><small>Admin chưa thêm thông tin liên hệ</small></span></div>';
+  const ed = (it, i) => `<div class="sup-ed" data-i="${i}"><select class="sp_t">${Object.entries(SUP_TYPES).map(([k, v]) => `<option value="${k}" ${it.type === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>
+    ${it.type === 'other' ? `<input class="sp_l" maxlength="30" placeholder="Tên hiển thị (VD: Website)" value="${esc(it.label || '')}">` : ''}
+    <input class="sp_v" inputmode="url" spellcheck="false" placeholder="${it.type === 'email' ? 'ten@gmail.com' : it.type === 'phone' ? '0912345678' : it.type === 'telegram' ? '@tennguoidung hoặc https://t.me/…' : 'https://…'}" value="${esc(it.value || '')}"><button type="button" class="sp_x" title="Xoá kênh này">✕</button></div>`;
+  modal(`<h4>${ic('support')} Hỗ trợ</h4><p>Chọn kênh bên dưới để liên hệ Admin.</p>${adm && draft ? '' : view}
+    ${adm ? `<div class="fsec" style="margin-top:14px">Admin: quản lý kênh hỗ trợ</div><div id="sp_list">${list.map(ed).join('')}</div>
+    <button type="button" class="b-cancel wal-go" id="sp_add">＋ Thêm kênh hỗ trợ</button>
+    <button type="button" class="b-ok wal-go" id="sp_save">Lưu kênh hỗ trợ</button>` : ''}${btns('Đóng')}`, true);
+  $('#mc').onclick = close;
+  if (!adm) return;
+  const read = () => [...document.querySelectorAll('#sp_list .sup-ed')].map(r => ({ type: r.querySelector('.sp_t').value, label: (r.querySelector('.sp_l') || {}).value ? r.querySelector('.sp_l').value.trim() : '', value: r.querySelector('.sp_v').value.trim() }));
+  document.querySelectorAll('#sp_list .sp_t').forEach(sel => sel.onchange = () => showSupport(read()));
+  document.querySelectorAll('#sp_list .sp_x').forEach(x => x.onclick = () => { const d = read(); d.splice(+x.closest('.sup-ed').dataset.i, 1); showSupport(d); });
+  $('#sp_add').onclick = () => { const d = read(); if (d.length >= 20) return toast('Tối đa 20 kênh hỗ trợ', 'warn'); d.push({ type: 'facebook', value: '' }); showSupport(d); };
+  $('#sp_save').onclick = () => {
+    const d = read().filter(x => x.value), bad = d.findIndex(x => !supUrl(x.value, x.type));
+    if (bad >= 0) { const nm = d[bad].type === 'other' && d[bad].label ? d[bad].label : SUP_TYPES[d[bad].type][0]; return toast('Thông tin ' + nm + ' không hợp lệ', 'error'); }
+    RC.supports = d.map(x => ({ type: x.type, label: x.type === 'other' ? x.label : '', value: x.value })); saveRC(); toast('Đã lưu ' + d.length + ' kênh hỗ trợ', 'success'); showSupport();
+  };
+}
+
 /* --- bảo trì --- */
 const MT_KEY = 'mdm-maint';
 function MT() { try { return JSON.parse(localStorage.getItem(MT_KEY)) || { on: false, note: '' }; } catch (e) { return { on: false, note: '' }; } }
+const srvOff = () => MT().srvOff === true;
+const srvMsg = () => 'Máy chủ đang tắt. Hiện chưa thể đăng nhập hoặc đăng ký, vui lòng quay lại sau.';
 function maintMsg() { const m = MT(); return 'Hệ thống đang bảo trì' + (m.note ? ': ' + m.note : '.'); }
+const MT_FEATS = [['topup', 'Nạp tiền'], ['withdraw', 'Rút tiền'], ['add', 'Thêm thiết bị']];
+/* Bảo trì từng chức năng: chỉ áp dụng cho tài khoản thuê, Admin vẫn dùng bình thường */
+function mtFeat(k, silent) {
+  if (ROLE === 'admin' || !(MT().feats || []).includes(k)) return false;
+  if (!silent) { const f = MT_FEATS.find(x => x[0] === k); toast('Chức năng ' + f[1] + ' đang bảo trì. Vui lòng quay lại sau.', 'warn'); }
+  return true;
+}
 function showMaint() {
-  if (ROLE !== 'admin') return; const m = MT();
-  modal(`<h4>${ic('maint')} Bảo trì</h4><p>Khi bật, mọi tài khoản người dùng sẽ bị đăng xuất và không thể đăng nhập. Admin vẫn dùng bình thường.</p>
+  if (ROLE !== 'admin') return; const m = MT(), fs = m.feats || [];
+  modal(`<h4>${ic('maint')} Bảo trì</h4>
+    <div class="fsec">Bật / tắt máy chủ</div><p>Khi <b>tắt</b>, người dùng không thể đăng nhập hay đăng ký tài khoản, tài khoản đang đăng nhập sẽ tự động đăng xuất. Chỉ Admin gốc vẫn hoạt động bình thường.</p>
+    <div class="srvbox ${m.srvOff ? 'off' : 'on'}"><span class="srvst">${ic(m.srvOff ? 'swoff' : 'swon', 'ic-srv')} Máy chủ đang <b>${m.srvOff ? 'TẮT' : 'BẬT'}</b></span><button type="button" class="${m.srvOff ? 'b-ok' : 'b-danger'} wal-go" id="srv_tog">${ic(m.srvOff ? 'swon' : 'swoff', 'ic-srv-b')} ${m.srvOff ? 'Bật máy chủ' : 'Tắt máy chủ'}</button></div>
+    <div class="fsec" style="margin-top:16px">Bảo trì toàn hệ thống</div><p>Khi bật, mọi tài khoản người dùng sẽ bị đăng xuất và không thể đăng nhập. Admin vẫn dùng bình thường.</p>
     <label>Nội dung bảo trì (hiển thị cho người dùng)</label><textarea id="mt_note" maxlength="300">${esc(m.note)}</textarea>
-    <button type="button" class="${m.on ? 'b-danger' : 'b-ok'} wal-go" id="mt_tog">${m.on ? 'Tắt bảo trì' : 'Bật bảo trì'}</button>${btns('Đóng')}`);
+    <button type="button" class="${m.on ? 'b-danger' : 'b-ok'} wal-go" id="mt_tog">${m.on ? 'Tắt bảo trì' : 'Bật bảo trì'}</button>
+    <div class="fsec" style="margin-top:16px">Bảo trì từng chức năng</div><p>Người dùng vẫn đăng nhập được, chỉ các chức năng được chọn tạm ngưng và báo đang bảo trì.</p>
+    <div class="lkgrid">${MT_FEATS.map(f => `<label><input type="checkbox" value="${f[0]}" ${fs.includes(f[0]) ? 'checked' : ''}> ${ic('maint')} Bảo trì ${f[1].toLowerCase()}</label>`).join('')}</div>
+    <button type="button" class="b-ok wal-go" id="mt_feat">Lưu bảo trì chức năng</button>${btns('Đóng')}`, true);
   $('#mc').onclick = close;
-  $('#mt_tog').onclick = () => { const n = { on: !m.on, note: $('#mt_note').value.trim(), t: Date.now() };
-    try { localStorage.setItem(MT_KEY, JSON.stringify(n)); } catch (e) {}
-    toast(n.on ? 'Đã bật bảo trì' : 'Đã tắt bảo trì', n.on ? 'warn' : 'success'); syncAccess(); showMaint(); };
+  const put = n => { try { localStorage.setItem(MT_KEY, JSON.stringify(n)); } catch (e) {} };
+  $('#srv_tog').onclick = () => { const n = Object.assign({}, MT(), { srvOff: !m.srvOff, t: Date.now() }); put(n);
+    toast(n.srvOff ? 'Đã tắt máy chủ: người dùng không thể đăng nhập / đăng ký' : 'Đã bật máy chủ', n.srvOff ? 'warn' : 'success'); syncAccess(); showMaint(); };
+  $('#mt_tog').onclick = () => { const n = { on: !m.on, note: $('#mt_note').value.trim(), feats: fs, srvOff: m.srvOff === true, t: Date.now() };
+    put(n); toast(n.on ? 'Đã bật bảo trì' : 'Đã tắt bảo trì', n.on ? 'warn' : 'success'); syncAccess(); showMaint(); };
+  $('#mt_feat').onclick = () => { const v = [...document.querySelectorAll('#modal .lkgrid input:checked')].map(i => i.value);
+    put({ on: m.on, note: $('#mt_note').value.trim(), feats: v, srvOff: m.srvOff === true, t: Date.now() });
+    toast(v.length ? 'Đã bật bảo trì: ' + MT_FEATS.filter(f => v.includes(f[0])).map(f => f[1]).join(', ') : 'Đã tắt bảo trì các chức năng', v.length ? 'warn' : 'success'); syncAccess(); showMaint(); };
 }
 $('#mtBtn').onclick = showMaint;
 
@@ -3618,11 +3806,13 @@ function showLockDlg(n) {
     toast(ban ? 'Đã mở khoá tài khoản ' + n : 'Đã khoá tài khoản ' + n, ban ? 'success' : 'warn'); showLockDlg(n); };
 }
 function syncAccess() {
-  const b = $('#mtBanner'); if (b) { const m = MT(); b.className = 'mtban' + (m.on ? ' show' : ''); b.innerHTML = m.on ? ic('maint') + ' ' + esc(maintMsg()) : ''; }
-  const mb = $('#mtBtn'); if (mb) mb.classList.toggle('on', MT().on);
+  const b = $('#mtBanner'); if (b) { const m = MT(); const so = m.srvOff === true; b.className = 'mtban' + (so || m.on ? ' show' : ''); b.innerHTML = so ? ic('swoff') + ' ' + esc(srvMsg()) : m.on ? ic('maint') + ' ' + esc(maintMsg()) : ''; }
+  if (CUR && ROLE !== 'admin') { const mo = $('#modal'); if (mo && $('#ov').classList.contains('show') && ((mtFeat('topup', 1) && mo.querySelector('#wgo')) || (mtFeat('withdraw', 1) && mo.querySelector('#wdb')))) { close(); mtFeat(mo.querySelector('#wdb') ? 'withdraw' : 'topup'); } }
+  const mb = $('#mtBtn'); if (mb) mb.classList.toggle('on', MT().on || srvOff());
   if (!CUR) return; const u = meUser(); if (!u) return; const adm = isAdminU(u);
   ['mtBtn', 'rsBtn'].forEach(id => { const e = $('#' + id); if (e) e.style.display = adm ? '' : 'none'; });
   if (!adm) {
+    if (srvOff()) return doLogout(srvMsg());
     if (MT().on) return doLogout(maintMsg());
     if (u.banned || u.locked) return doLogout('Tài khoản đã bị khoá. Vui lòng liên hệ Admin.');
   }
@@ -3666,7 +3856,7 @@ $('#rsBtn').onclick = showRestore;
 let hF = 'all', hS = 'all', hQ = '';
 function histRows() {
   const adm = ROLE === 'admin';
-  const a = getTopups().filter(x => adm || x.user === CUR).map(x => ({ k: 'in', u: x.user, t: x.t, amt: x.amount + (+x.bonus || 0), code: x.order, st: x.status, sub: x.bonus ? '🎁 +' + fmtMoney(x.bonus) : (x.self ? 'Admin nạp tiền (miễn phí)' : '') }));
+  const a = getTopups().filter(x => adm || x.user === CUR).map(x => ({ k: 'in', u: x.user, t: x.t, amt: x.amount + (+x.bonus || 0), code: x.order, st: x.status, sub: x.bonus ? ic('promo', 'ic-promo') + ' +' + fmtMoney(x.bonus) : (x.self ? 'Admin nạp tiền (miễn phí)' : '') }));
   const b = getWds().filter(x => adm || x.user === CUR).map(x => ({ k: 'out', u: x.user, t: x.t, amt: x.amount, code: x.order, st: x.status, sub: x.self ? 'Admin · miễn phí' : `${x.bankName} · ${x.acc} · Phí ${x.feePct}%` }));
   return a.concat(b).sort((p, q) => q.t - p.t);
 }
@@ -3677,7 +3867,7 @@ function showHistory() {
   const chip = (v, l, cur, c) => `<button type="button" class="hc ${cur === v ? 'on' : ''}" data-${c}="${v}">${l}</button>`;
   const stl = { pending: ['Chờ duyệt', 'wait'], approved: ['Thành công', 'ok'], rejected: ['Từ chối', 'no'] };
   const row = r => `<div class="hr ${r.k}"><div class="hi">${r.k === 'in' ? '⬇' : '⬆'}</div><div class="hm"><b class="${r.k === 'in' ? 'pos' : 'neg'}">${r.k === 'in' ? '+' : '−'}${fmtMoney(r.amt)}</b><small>${r.k === 'in' ? 'Nạp tiền' : 'Rút tiền'}${adm ? ' · ' + esc(r.u) : ''} · ${esc(r.code)}</small>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</div><div class="hx"><span class="wst ${stl[r.st][1]}">${stl[r.st][0]}</span><small>${fmtTime(r.t)}</small></div></div>`;
-  modal(`<h4>📜 ${adm ? 'Lịch sử nạp / rút · toàn hệ thống' : 'Lịch sử nạp / rút của tôi'}</h4>
+  modal(`<h4><img class="ic" src="https://img.icons8.com/3d-fluent/100/order-history.png" alt="" decoding="async" draggable="false" data-fb="📜" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"> ${adm ? 'Lịch sử nạp / rút · toàn hệ thống' : 'Lịch sử nạp / rút của tôi'}</h4>
     <div class="hs"><div><small>Tổng đã nạp</small><b class="pos">${fmtMoney(sum('in'))}</b></div><div><small>Tổng đã rút</small><b class="neg">${fmtMoney(sum('out'))}</b></div><div><small>Đang chờ</small><b>${pend}</b></div>${adm ? `<div><small>Số giao dịch</small><b>${all.length}</b></div>` : `<div><small>Số dư</small><b>${fmtMoney(myBal())}</b></div>`}</div>
     ${adm ? `<input id="hq" class="hq" placeholder="Tìm theo tài khoản / mã giao dịch" value="${esc(hQ)}">` : ''}
     <div class="hcs">${chip('all', 'Tất cả', hF, 'f')}${chip('in', 'Nạp', hF, 'f')}${chip('out', 'Rút', hF, 'f')}<span class="hsp"></span>${chip('all', 'Mọi trạng thái', hS, 's')}${chip('pending', 'Chờ duyệt', hS, 's')}${chip('approved', 'Thành công', hS, 's')}${chip('rejected', 'Từ chối', hS, 's')}</div>
@@ -3690,66 +3880,6 @@ function showHistory() {
 $('#histBtn').onclick = showHistory;
 syncAccess();
 
-
-/* ================= XÁC THỰC KÉO GHÉP HÌNH ================= */
-function slideCaptcha() {
-  return new Promise(resolve => {
-    const W = 320, H = 180, S = 40, K = 8, PAD = K + 2, R = n => Math.random() * n;
-    const ov = document.createElement('div'); ov.className = 'capov';
-    ov.innerHTML = `<div class="capbox"><small>Xác thực</small><button type="button" class="capx" aria-label="Đóng">✕</button><h5>Trượt để hoàn thành ghép hình</h5><div class="capstage"><canvas class="bg" width="${W}" height="${H}"></canvas><canvas class="pc"></canvas><div class="capok"><i>✓</i>Xác thực thành công</div></div><div class="captrack"><div class="caph">|||</div></div><div class="capfail"></div><button type="button" class="caprf" aria-label="Làm mới">↻</button></div>`;
-    document.body.appendChild(ov);
-    const box = ov.querySelector('.capbox'), stage = ov.querySelector('.capstage'), bg = ov.querySelector('canvas.bg'), pc = ov.querySelector('canvas.pc'), h = ov.querySelector('.caph'), track = ov.querySelector('.captrack'), fail = ov.querySelector('.capfail');
-    let tx, ty, scene, busy = false;
-    const shape = (c, x, y) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x + S / 2 - K, y); c.arc(x + S / 2, y, K, Math.PI, 0, false); c.lineTo(x + S, y); c.lineTo(x + S, y + S / 2 - K); c.arc(x + S, y + S / 2, K, -Math.PI / 2, Math.PI / 2, false); c.lineTo(x + S, y + S); c.lineTo(x, y + S); c.closePath(); };
-    function paint() {
-      scene = document.createElement('canvas'); scene.width = W; scene.height = H; const c = scene.getContext('2d');
-      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `hsl(${205 + R(15)},85%,${52 + R(10)}%)`); g.addColorStop(1, '#bfe3ff'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-      for (let i = 0; i < 3; i++) { c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(R(W), 15 + R(50), 30 + R(30), 8 + R(6), 0, 0, 7); c.fill(); }
-      for (let i = 0; i < 4; i++) { const bx = -20 + i * 90 + R(30), by = 80 + R(40), bw = 70 + R(40), bh = H - by, hue = [210, 45, 340, 150, 20][Math.floor(R(5))];
-        c.fillStyle = `hsl(${hue},70%,${45 + R(15)}%)`; c.fillRect(bx, by, bw, bh);
-        c.fillStyle = `hsl(${(hue + 30) % 360},80%,${50 + R(10)}%)`; c.beginPath(); c.moveTo(bx - 8, by); c.lineTo(bx + bw / 2, by - 40 - R(20)); c.lineTo(bx + bw + 8, by); c.closePath(); c.fill();
-        c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 2; for (let k = 0; k < 6; k++) { c.beginPath(); c.moveTo(bx, by + k * 9); c.lineTo(bx + bw, by + k * 9); c.stroke(); }
-        c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(bx + 12 + R(20), by + 20 + R(30), 14, 20); }
-      for (let i = 0; i < 2; i++) { const px = 20 + R(W - 40); c.strokeStyle = '#6b4a2b'; c.lineWidth = 4; c.beginPath(); c.moveTo(px, H); c.quadraticCurveTo(px + 8, H - 60, px, 40 + R(30)); c.stroke(); c.fillStyle = '#2f7d32'; for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse(px, 55, 28, 6, k * Math.PI / 3, 0, 7); c.fill(); } }
-    }
-    function build() {
-      busy = false; stage.classList.remove('pass'); fail.textContent = ''; h.style.left = '0px'; paint();
-      tx = 120 + Math.floor(R(140)); ty = 40 + Math.floor(R(70));
-      const c = bg.getContext('2d'); c.clearRect(0, 0, W, H); c.drawImage(scene, 0, 0);
-      shape(c, tx, ty); c.fillStyle = 'rgba(0,0,0,.45)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1.5; c.stroke();
-      pc.width = S + PAD * 2; pc.height = S + PAD * 2; const p = pc.getContext('2d'); p.clearRect(0, 0, pc.width, pc.height);
-      p.save(); shape(p, PAD, PAD); p.clip(); p.drawImage(scene, -(tx - PAD), -(ty - PAD)); p.restore();
-      shape(p, PAD, PAD); p.strokeStyle = 'rgba(255,255,255,.95)'; p.lineWidth = 1.5; p.stroke();
-      layout(0);
-    }
-    const sc = () => stage.clientWidth / W;
-    function layout(frac) { const k = sc(); pc.style.width = pc.width * k + 'px'; pc.style.height = pc.height * k + 'px'; pc.style.top = (ty - PAD) * k + 'px'; pc.style.left = frac * (stage.clientWidth - pc.width * k) + 'px'; }
-    const done = ok => { document.removeEventListener('keydown', esc); ov.remove(); resolve(ok); };
-    const esc = e => { if (e.key === 'Escape') done(false); };
-    document.addEventListener('keydown', esc);
-    ov.querySelector('.capx').onclick = () => done(false);
-    ov.addEventListener('pointerdown', e => { if (e.target === ov) done(false); });
-    ov.querySelector('.caprf').onclick = build;
-    let drag = false, sx = 0, t0 = 0, moves = 0, frac = 0;
-    h.addEventListener('pointerdown', e => { if (busy) return; drag = true; sx = e.clientX; t0 = performance.now(); moves = 0; try { h.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
-    h.addEventListener('pointermove', e => {
-      if (!drag) return; const max = track.clientWidth - h.offsetWidth; let dx = Math.max(0, Math.min(max, e.clientX - sx)); moves++;
-      frac = max ? dx / max : 0; h.style.left = dx + 'px'; layout(frac);
-    });
-    const end = () => {
-      if (!drag) return; drag = false;
-      const k = sc(), cur = frac * (stage.clientWidth - pc.width * k), target = (tx - PAD) * k, dt = performance.now() - t0;
-      if (Math.abs(cur - target) <= 6 * k && moves >= 4 && dt > 250) {
-        busy = true; stage.classList.add('pass'); setTimeout(() => done(true), 800);
-      } else {
-        fail.textContent = 'Xác thực thất bại, vui lòng thử lại'; box.classList.remove('capshake'); void box.offsetWidth; box.classList.add('capshake');
-        setTimeout(build, 500);
-      }
-    };
-    h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
-    build();
-  });
-}
 
 /* ================= INIT ================= */
 if (!load()) seed();
@@ -3777,5 +3907,139 @@ if(typeof regUpdate==='function'){var o=regUpdate;regUpdate=function(){o.apply(t
 meter();
 })();
 </script>
+
+<style id="cursor-icon-css">
+.menubtn img.menuic{width:26px;height:26px;margin:0;vertical-align:0}
+#curIcon{position:fixed;left:0;top:0;width:30px;height:30px;z-index:2147483647;pointer-events:none;user-select:none;-webkit-user-drag:none;opacity:0;transform:translate3d(-100px,-100px,0);transition:opacity .15s;will-change:transform;filter:drop-shadow(0 2px 3px rgba(15,23,42,.35))}
+#curIcon.show{opacity:1}
+#curIcon.press{width:26px;height:26px}
+#curIcon.touch{width:40px;height:40px;transition:opacity .5s .35s}
+@media(hover:hover) and (pointer:fine){html.cur-on,html.cur-on *:not(input):not(textarea):not(select):not([contenteditable]){cursor:none!important}}
+</style>
+
+<script id="cursor-icon-js">
+(function(){
+  try{
+    var el=document.createElement('img');
+    el.id='curIcon';el.alt='';el.draggable=false;
+    el.src="https://img.icons8.com/3d-fluent/100/cursor--v2.png";
+    el.onerror=function(){el.remove()};
+    document.body.appendChild(el);
+    var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var root=document.documentElement,raf=0,x=-100,y=-100,hideT;
+    // đầu mũi con trỏ nằm ở góc trên-trái ảnh
+    function put(){raf=0;el.style.transform='translate3d('+(x-4)+'px,'+(y-2)+'px,0)'}
+    function move(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(put)}
+    function typing(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')}
+    addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      move(e);
+      if(typing(e.target)){el.classList.remove('show');root.classList.remove('cur-on')}
+      else if(fine){el.classList.add('show');root.classList.add('cur-on')}
+    },{passive:true});
+    addEventListener('pointerdown',function(e){
+      move(e);
+      if(e.pointerType==='touch'){
+        el.classList.add('show','touch');clearTimeout(hideT);
+        hideT=setTimeout(function(){el.classList.remove('show','touch')},700);
+      }else el.classList.add('press');
+    },{passive:true});
+    addEventListener('pointerup',function(){el.classList.remove('press')},{passive:true});
+    addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch'){move(e);clearTimeout(hideT);hideT=setTimeout(function(){el.classList.remove('show','touch')},700)}
+    },{passive:true});
+    document.addEventListener('mouseleave',function(){el.classList.remove('show')});
+  }catch(e){}
+})();
+</script>
+
+<style id="ticker-css">
+.tk{background:#000;color:#fff;font-weight:800;font-size:14px;line-height:1;overflow:hidden;white-space:nowrap;position:relative;user-select:none;-webkit-user-select:none}
+.tk-top{position:sticky;top:var(--hdrH,58px);z-index:19;border-bottom:1px solid #1f2937}
+.tk-bot{position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:1px solid #1f2937;padding-bottom:env(safe-area-inset-bottom)}
+.tk-track{display:inline-flex;align-items:center;height:34px;will-change:transform;animation:tkRun var(--tkd,30s) linear infinite}
+.tk-track>div>span{display:inline-flex;align-items:center;gap:6px;padding-right:90px}
+.tk-flag{width:21px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+@keyframes tkRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+body{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.themebtn.floating{bottom:calc(46px + env(safe-area-inset-bottom))!important}
+body:has(.cookie.show) .themebtn.floating{bottom:calc(140px + env(safe-area-inset-bottom))!important}
+.cookie{bottom:calc(46px + env(safe-area-inset-bottom))!important}
+#toast{bottom:56px!important}
+@media(max-width:560px){body:has(.cookie.show) .themebtn.floating{bottom:calc(215px + env(safe-area-inset-bottom))!important}.tk{font-size:13px}}
+</style>
+<div class="tk tk-bot" id="tkBot" role="marquee" aria-hidden="true"><div class="tk-track"></div></div>
+<script id="ticker-js">
+(function(){
+  var TXT='Hệ thống quản lý thiết bị MDM doanh nghiệp với thiết bị iPhone - by : Phạm Văn Hòa Programmer <svg class="tk-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><path fill="#ff0" d="M15 4l2.35 7.23L11.2 6.76h7.6l-6.15 4.47z"/></svg> Zalo : 0869 719 516 - 📧 : phamvanhoaprogrammer@gmail.com';
+  function build(el,speed){
+    var tr=el.querySelector('.tk-track'); if(!tr)return;
+    tr.style.animation='none'; tr.innerHTML='';
+    var mk=function(){var sp=document.createElement('span');sp.innerHTML=TXT;return sp};
+    var half=document.createElement('div');half.style.display='inline-flex';
+    tr.appendChild(half); half.appendChild(mk());
+    var need=Math.max(el.clientWidth,320), guard=0;
+    while(half.offsetWidth<need&&guard++<30)half.appendChild(mk());
+    var w=half.offsetWidth; tr.appendChild(half.cloneNode(true));
+    tr.style.setProperty('--tkd',(w/speed).toFixed(2)+'s');
+    void tr.offsetWidth; tr.style.animation='';
+  }
+  window.tkBuild=function(){
+    var sp=80; try{sp=Math.max(20,Math.min(400,+RC.tickSpeed||80))}catch(e){sp=80}
+    ['tkTop','tkBot'].forEach(function(id){var e=document.getElementById(id);if(e)build(e,sp)});
+  };
+  function hdr(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hdrH',h.offsetHeight+'px')}
+  function init(){hdr();tkBuild()}
+  init();
+  var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(init,150)});
+  if(window.ResizeObserver){var h=document.querySelector('header.top');if(h)new ResizeObserver(hdr).observe(h)}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);
+})();
+</script>
+
+<style id="hist-colors-css">
+/* Nút lọc lịch sử nạp / rút: nạp xanh lá · rút vàng gold · mọi trạng thái trắng · chờ duyệt vàng gold · thành công xanh lá · từ chối đỏ */
+.hc{transition:background .15s,color .15s,box-shadow .15s,transform .1s}
+.hc:active{transform:translateY(1px)}
+/* trắng: Tất cả / Mọi trạng thái */
+.hc[data-f="all"],.hc[data-s="all"]{background:#fff!important;color:#1e293b!important;border:1px solid #cbd5e1!important}
+.hc[data-f="all"].on,.hc[data-s="all"].on{border-color:#1e293b!important;box-shadow:0 0 0 2px #1e293b,0 3px 8px rgba(15,23,42,.25)!important;font-weight:800}
+/* xanh lá: Nạp · Thành công */
+.hc[data-f="in"],.hc[data-s="approved"]{background:#dcfce7!important;color:#15803d!important;border:1px solid #86efac!important}
+.hc[data-f="in"].on,.hc[data-s="approved"].on{background:linear-gradient(180deg,#22c55e,#16a34a)!important;color:#fff!important;border-color:#15803d!important;box-shadow:0 3px 8px rgba(22,163,74,.45)!important}
+/* vàng gold: Rút · Chờ duyệt */
+.hc[data-f="out"],.hc[data-s="pending"]{background:#fdf3c4!important;color:#8a6500!important;border:1px solid #e6c14a!important}
+.hc[data-f="out"].on,.hc[data-s="pending"].on{background:linear-gradient(180deg,#f2c94c,#d4a017)!important;color:#3b2a00!important;border-color:#b8860b!important;box-shadow:0 3px 8px rgba(212,160,23,.5)!important}
+/* đỏ: Từ chối */
+.hc[data-s="rejected"]{background:#fee2e2!important;color:#b91c1c!important;border:1px solid #fca5a5!important}
+.hc[data-s="rejected"].on{background:linear-gradient(180deg,#ef4444,#dc2626)!important;color:#fff!important;border-color:#b91c1c!important;box-shadow:0 3px 8px rgba(220,38,38,.45)!important}
+/* trạng thái từng giao dịch cùng bảng màu */
+.hr .wst.wait{background:#fdf3c4;color:#8a6500}
+.hr .wst.ok{background:#dcfce7;color:#15803d}
+.hr .wst.no{background:#fee2e2;color:#b91c1c}
+/* giao dịch rút: vàng gold */
+.hr.out .hi{background:rgba(212,160,23,.18)!important;color:#b8860b!important}
+.hr .neg,.hs .neg{color:#b8860b!important}
+html[data-theme=dark] .hr .neg,html[data-theme=dark] .hs .neg{color:#facc15!important}
+html[data-theme=dark] .hr .wst.wait{background:rgba(250,204,21,.18);color:#facc15}
+</style>
+
+<style id="search-icon-css">
+.search .sicon{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.search input{padding-left:40px!important}
+</style>
+
+
+
+<style id="status-icons-css">
+/* icon Đã duyệt / Từ chối (ảnh) */
+.sti.ok:has(img),.sti.no:has(img){background:transparent!important;box-shadow:none!important}
+.sti img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.ib.ok:has(img),.ib.no:has(img){background:transparent!important}
+.ib img{width:24px;height:24px;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.ib:hover img{transform:scale(1.12)}
+/* chữ chạy luôn chạy, kể cả khi hệ thống bật "giảm chuyển động" */
+@media(prefers-reduced-motion:reduce){.tk .tk-track{animation:tkRun var(--tkd,30s) linear infinite!important}}
+</style>
 </body>
 </html>
